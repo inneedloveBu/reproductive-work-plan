@@ -1,7 +1,7 @@
 (()=>{
 const en=document.documentElement.lang==='en',L=(a,b)=>en?b:a;
 const host=$('journey');
-host.innerHTML='<div class="row"><b>'+L('共同时间线','Shared timeline')+'</b><button id="runLine" class="on">'+L('▶ 播放','▶ Play')+'</button><button id="backLine">←</button><select aria-label="Timeline" id="chooseLine"></select><button id="nextLine">→</button></div><div id="dateFields" class="row"></div><div id="band"></div><div id="moment"></div><div class="row" id="lineActions"><button id="openWork">'+L('父亲打卡','Log work')+'</button><button id="openBuy">'+L('补剂与采购','Shop & plan')+'</button><button id="openVisit"></button></div><small>'+L('年龄按月显示，未列的月份也可查看。接种、补剂按实际记录和医生评估，不按月自动加量。','Every month is selectable. Check vaccination records and clinical advice. No automatic dose increases.')+'</small>';
+host.innerHTML='<div class="row"><b>'+L('共同时间线','Shared timeline')+'</b><button id="runLine" class="on">'+L('▶ 播放','▶ Play')+'</button><button id="backLine">←</button><select aria-label="Timeline" id="chooseLine"></select><button id="nextLine">→</button></div><div id="dateFields" class="row"></div><div id="band"></div><div id="moment"></div><div class="row" id="lineActions"><button id="openWork">'+L('父母打卡','Log work')+'</button><button id="openBuy">'+L('补剂与采购','Shop & plan')+'</button><button id="openVisit"></button></div><small>'+L('年龄按月显示，未列的月份也可查看。接种、补剂按实际记录和医生评估，不按月自动加量。','Every month is selectable. Check vaccination records and clinical advice. No automatic dose increases.')+'</small>';
 for(const id of ['lmp','birth'])$('dateFields').append($(id).closest('label'));
 const kidText=new Map(childChecks);
 let position=0,clock,steps=[],phase=0,product=0;

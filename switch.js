@@ -14,7 +14,7 @@ try{
  const saved=JSON.parse(raw);
  if(Date.now()-saved.time>15000)return;
  window.familyCare.set(saved.care);
- inputs().forEach((x,j)=>{if(x.type==='checkbox')x.checked=saved.fields[j];else x.value=saved.fields[j]});
+ inputs().forEach((x,j)=>{if(x.id==="person"){x.value=saved.fields[j];x.onchange();return}if(x.id==="kind"){x.value=saved.fields[j];x.onchange();return}if(x.type==='checkbox')x.checked=saved.fields[j];else x.value=saved.fields[j]});
  workLog.restore(saved.work);idx=saved.idx;
  document.querySelectorAll('details').forEach((d,i)=>d.open=saved.opened[i]);
  draw();journey.set(saved.pos);window.familyCare.refresh();
