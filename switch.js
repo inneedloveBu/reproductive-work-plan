@@ -1,10 +1,10 @@
 // Carry a single handoff in the current tab. No data enters a URL or server.
 (()=>{
-const link=document.getElementById('langSwitch'),key='reproductive-calendar-handoff';
+const link=document.getElementById('langSwitch'),key='reproductive-work-plan-handoff';
 const inputs=()=>Array.from(document.querySelectorAll('input,select'));
 link.onclick=()=>{
  const fields=inputs().map(x=>x.type==='checkbox'?x.checked:x.value);
- const state={fields,care:window.familyCare.get(),idx,opened:Array.from(document.querySelectorAll('details'),d=>d.open),time:Date.now()};
+ const state={fields,care:window.familyCare.get(),idx,work:workLog.get(),opened:Array.from(document.querySelectorAll('details'),d=>d.open),time:Date.now()};
  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
 };
 try{
@@ -15,7 +15,7 @@ try{
  if(Date.now()-saved.time>15000)return;
  window.familyCare.set(saved.care);
  inputs().forEach((x,j)=>{if(x.type==='checkbox')x.checked=saved.fields[j];else x.value=saved.fields[j]});
- idx=saved.idx;
+ workLog.restore(saved.work);idx=saved.idx;
  document.querySelectorAll('details').forEach((d,i)=>d.open=saved.opened[i]);
  draw();window.familyCare.refresh();
 }catch{}

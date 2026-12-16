@@ -10,7 +10,7 @@ for name,strings in json.loads((root/'translations.json').read_text(encoding='ut
     content=keys.sub(lambda m:strings[m.group()],content)
     if name=='index.html':
         content=content.replace('lang="zh-CN"','lang="en"').replace('href="en.html">English','href="index.html">中文')
-        for source in ('planner','calendar','care'):
+        for source in ('planner','visits','care'):
             content=content.replace('src="'+source+'.js"', 'src="en-'+source+'.js"')
     if name=='planner.js':
         content=re.sub('let term=encodeURIComponent.*',"""let term=encodeURIComponent(['斯利安 叶酸 31片','迪巧 成人钙 60片','速力菲 20片','纽曼思 成人 DHA 60粒','星鲨 维生素D 400单位 30粒','新生儿纸尿裤 NB','棉柔巾'][i]);""",content)

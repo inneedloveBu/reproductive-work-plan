@@ -25,5 +25,5 @@ el('phase').onclick=e=>{if(e.target.dataset.p!=null){s=+e.target.dataset.p;stage
 el('charges').innerHTML=[['debt','普通拖欠次数'],['skip','擅离次数'],['absent','无故缺席次数'],['cap','本月补偿上限元',300],['receipt','额外实际支出元']].map(a=>input(...a)).join('');
 function settle(){let total=num('debt')*20+num('skip')*80+num('absent')*150;el('settle').textContent=(el('consent').checked?'本月按档合计 '+total+' 元，封顶后建议补偿 '+Math.min(num('cap'),total)+' 元。':'未启用金额规则 · 补偿0元，仅安排补做。')+' 另记实际新增开支 '+num('receipt')+' 元。'}
 el('team').addEventListener('input',e=>{e.stopPropagation();if(el('viewphase').contains(e.target)){(records[s]??={})[e.target.id]=e.target.value;count()}else settle()});
-window.familyCare={get:()=>({s,records}),set:x=>{s=x.s;records=x.records;stage()},refresh:()=>{count();settle()}};stage();settle()
+window.familyCare={stages,get:()=>({s,records}),set:x=>{s=x.s;records=x.records;stage()},refresh:()=>{count();settle()}};stage();settle()
 })();

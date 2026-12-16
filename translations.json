@@ -1,7 +1,7 @@
 {
-  "index.html": {
-    "一起走过 · 华严北里家庭日历": "Reproductive Calendar · Beijing",
-    "同行日历　/　北京 · 华严北里": "Reproductive Calendar · Beijing",
+  "index.html": {"打卡":"Work log",
+    "一起走过 · 生育工作计划": "Reproductive Work Plan · Beijing",
+    "生育工作计划　/　北京 · 华严北里": "Reproductive Work Plan · Beijing",
     "爸爸分工与风险": "Shared care",
     "备孕": "Planning",
     "产检": "Visits",
@@ -15,7 +15,7 @@
     "接种": "Vaccines",
     "北医三院本部　 · 　低风险单胎　 / 　夫妻每次同行": "Peking University Third Hospital · Low-risk singleton · Both parents attend",
     "从准备怀孕，到三岁生日": "From planning a pregnancy to age three",
-    "把两个人的日历排在一起。看清每次出门前的准备、医院里的一上午，以及回家后谁能接手。": "Plan visits together, allow for rest and meals, and agree who takes over at home.",
+    "按阶段分工，逐项打卡，记录实际工时。看清每次出门前的准备、医院里的一上午，以及回家后谁能接手。": "Plan visits together, allow for rest and meals, and agree who takes over at home.",
     "爸爸的分工与妈妈的身体变化": "Dad’s workload and maternal health",
     "夫妻每次共同就医，爸爸另负责任务从安排到收尾。按实际发生的阶段选择，临时加诊和康复也算工作。下方是供双方协商的排班示例，医学研究没有规定爸爸应做几小时或交多少钱。": "Both parents attend every appointment. Dad owns his tasks from planning to cleanup. Include extra visits and recovery. Hours and compensation are negotiable examples, not clinical standards.",
     "先排急症，再看任务。": "Urgent care comes first.",
@@ -161,9 +161,9 @@
     "接种按北京当期程序与个人接种证，儿保表未覆盖每一针。若错过预约，联系社区补种。每次预留接种后现场观察时间。": "Follow local vaccination records. Arrange catch-up after missed visits and allow for observation.",
     "查证出处与适用边界 · 2026年12月整理": "References and scope · December 2026",
     "本页依据公开资料综合排期，未取得北医三院内部建档本或实时门诊收费。门诊时长、步行、价格和餐休均是可用于排班的假设。点击以下原文核对。": "This illustrative schedule uses public guidance. Clinic waiting times, prices, walks and breaks are assumptions. Confirm with the hospital.",
-    "华严北里家庭日历　·　仅在本页计算，刷新恢复默认值，可单独导出日历提醒，不上传日期。": "Beijing Reproductive Calendar · Local calculation only. Refresh resets inputs. Export reminders separately."
+    "生育工作计划　·　仅在本页计算，刷新恢复默认值，可单独导出日历提醒，不上传日期。": "Beijing Reproductive Work Plan · Local calculation only. Refresh resets inputs. Export reminders separately."
   },
-  "calendar.js": {
+  "visits.js": {
     "试孕前约3个月｜双人孕前检查": "Three months before trying · Both partners",
     "问清免费资格、经期限制、晨药和空腹要求。两人带证件、疫苗记录、体检报告和药物清单。": "Check eligibility, fasting, cycle timing and medicines. Bring ID and records.",
     "双方量身高、体重、血压，询问家族史、慢病和职业暴露。女方按项目做妇科检查、盆腔超声，男方按病史查生殖系统。": "Review BP, BMI, family and occupational history. Arrange reproductive exams if indicated.",

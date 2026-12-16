@@ -25,5 +25,5 @@ el('phase').onclick=e=>{if(e.target.dataset.p!=null){s=+e.target.dataset.p;stage
 el('charges').innerHTML=[['debt','Delays'],['skip','Uncovered exits'],['absent','Missed visits'],['cap','Monthly cap ¥',300],['receipt','Extra costs ¥']].map(a=>input(...a)).join('');
 function settle(){let total=num('debt')*20+num('skip')*80+num('absent')*150;el('settle').textContent=(el('consent').checked?'Before cap ¥'+total+' · Suggested ¥'+Math.min(num('cap'),total)+' CNY. ':'No financial agreement. Make up tasks only.')+' Extra expenses ¥'+num('receipt')+' CNY. '}
 el('team').addEventListener('input',e=>{e.stopPropagation();if(el('viewphase').contains(e.target)){(records[s]??={})[e.target.id]=e.target.value;count()}else settle()});
-window.familyCare={get:()=>({s,records}),set:x=>{s=x.s;records=x.records;stage()},refresh:()=>{count();settle()}};stage();settle()
+window.familyCare={stages,get:()=>({s,records}),set:x=>{s=x.s;records=x.records;stage()},refresh:()=>{count();settle()}};stage();settle()
 })();
