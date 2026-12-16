@@ -11,7 +11,7 @@
 
 ## 发布
 
-在 GitHub 新建空的公开仓库 family-calendar，仅推送这个目录。Settings → Pages → Deploy from a branch → main → / (root)。公开前核对示例地点、健康内容与价格。不要提交真实病历、账户、取件码或日历文件。
+在 GitHub 新建空的公开仓库 reproductive-calendar，仅推送这个目录。Settings → Pages → Deploy from a branch → main → / (root)。公开前核对示例地点、健康内容与价格。不要提交真实病历、账户、取件码或日历文件。
 
 ## 核对
 

@@ -58,10 +58,10 @@ return spend;
 }
 function downloadDates(){
  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Family Calendar//CN'];
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Reproductive Calendar//CN'];
  for(const [day,type,i] of reminders){
  const d=day.replaceAll('-','');
- lines.push('BEGIN:VEVENT','UID:'+i+'-'+d+'-'+type+'@family-calendar.local','DTSTAMP:'+stamp,'DTSTART:'+d+'T010000Z','DTEND:'+d+'T011000Z','SUMMARY:Item '+(i+1)+' '+type,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Review order','END:VALARM','END:VEVENT');
+ lines.push('BEGIN:VEVENT','UID:'+i+'-'+d+'-'+type+'@reproductive-calendar.local','DTSTAMP:'+stamp,'DTSTART:'+d+'T010000Z','DTEND:'+d+'T011000Z','SUMMARY:Item '+(i+1)+' '+type,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:Review order','END:VALARM','END:VEVENT');
  }
  lines.push('END:VCALENDAR');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'}));a.download='pickup.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)

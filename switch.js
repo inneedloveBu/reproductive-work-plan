@@ -1,6 +1,6 @@
 // Carry a single handoff in the current tab. No data enters a URL or server.
 (()=>{
-const link=document.getElementById('langSwitch'),key='family-calendar-handoff';
+const link=document.getElementById('langSwitch'),key='reproductive-calendar-handoff';
 const inputs=()=>Array.from(document.querySelectorAll('input,select'));
 link.onclick=()=>{
  const fields=inputs().map(x=>x.type==='checkbox'?x.checked:x.value);
