@@ -7,10 +7,15 @@ const sources=[
 $('links').innerHTML=sources.map(([a,b])=>'<li><a target="_blank" rel="noopener" href="'+b+'">'+a+'</a></li>').join('');
 const prod=[['斯利安 叶酸','0.4mg × 31片',14,31,'80919'],['迪巧 成人钙D3','60片',48.88,60,'86114'],['速力菲 琥珀酸亚铁','0.1g × 20片',23.74,20,'80123'],['纽曼思 成人藻油DHA（历史报价）','60粒',516,60,'197393'],['星鲨 维生素D','400单位 × 30粒',17.11,30,'144609/comment/buyer']];
 mountPlan();
+$('lmp').value=todayBJ();
+$('birth').value=date($('lmp').value,280);
+$('lmp').oninput=()=>{$('birth').value=date($('lmp').value,280)};
+$('birth').closest('label').firstChild.textContent=document.documentElement.lang==='en'?'Estimated due date / actual birth':'推算预产日／实际生日';
+$('postparams').insertAdjacentHTML('afterend','<small>'+(document.documentElement.lang==='en'?'Example only: ¥3,000 hospital, ¥500 monthly supplies, no paid carer. LMP defaults to today in Beijing.':'预算示例：住院自付3000元，耗材每月500元，父亲照护时外援费为0。末次月经默认北京当天。以上非统计均价。')+'</small>');
 function fields(target,items){$(target).innerHTML=items.map(([id,name,val])=>'<label>'+name+'<input id="'+id+'" type="number" min="0" value="'+val+'"></label>').join('')}
 fields('params',[['cut','从第几周改打车',28],['bus','公交单程',50],['taxi','打车单程',25],['walkb','公交下车至院门',4],['walkt','打车下车至院门',3],['gate','院门至分诊',8],['bf','公交往返元',16],['tf','打车往返元',50],['extra','每趟额外候诊',0],['snack','双人加餐元',20],['lunch','双人正餐元',55],['rest','每次基础休息',10],['late','晚孕额外休息',15],['again','额外复诊趟数',0],['againfee','每趟复诊医疗元',200]]);
 $('params').insertAdjacentHTML('beforeend','<label>孕前医院<select id="first"><option value="0">朝阳妇幼</option><option value="1">北医三院</option></select></label><label>孕前两人医疗元<input id="pre" type="number" min="0" value="300"></label>');
-fields('postparams',[['hospital','住院分娩实际自付元',0],['days','住院天数',3],['room','陪护餐杂元/天',90],['ride','入院及出院交通元',120],['check','产后共同往返趟数',3],['per','每趟小时/人',3],['pcost','每趟车餐医疗元',120],['diet','家里每日增量餐费元',15],['care','返岗前照护总支出元',0],['supply','喂养与耗材元/月',0]]);
+fields('postparams',[['hospital','住院自付预算元',3000],['days','住院天数',3],['room','陪护餐杂元/天',90],['ride','入院及出院交通元',120],['check','产后共同往返趟数',3],['per','每趟小时/人',3],['pcost','每趟车餐医疗元',120],['diet','家里每日增量餐费元',15],['care','返岗前照护总支出元',0],['supply','喂养与耗材元/月',500]]);
 let idx=0,timer=null;
 const val=id=>Math.max(0,Number($(id).value)||0),fmt=n=>Math.floor(n/60)+'时'+Math.round(n%60)+'分',money=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2}),title=i=>i?weeks[i]+'周':'备孕';
 function date(base,days=0,m=0){if(!base)return '';let d=new Date(base+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+m);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate())+days);return d.toISOString().slice(0,10)}

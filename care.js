@@ -10,6 +10,10 @@ function stage(){
 const [name,period,unit,tasks,risks]=stages[s],night=[0,0,0,0,0,0,4,4,18,15,8][s];
 el('phase').innerHTML=stages.map((x,j)=>'<button data-p="'+j+'" class="'+(s===j?'on':'')+'" aria-pressed="'+(s===j)+'">'+x[0]+'</button>').join('');
 el('viewphase').innerHTML='<h3>'+period+'　·　每'+unit+'主动任务约 '+hrs(mins(stages[s]))+'</h3><p class="sub">每项填已到期的次数、父亲本人按时完成的次数和经同意替班的次数。逾期后补做单列，不改成按时完成。未填到期次数不判达标。</p><div class="duty">'+tasks.map(([n,m,t],j)=>'<div><b>'+n+'次 × '+m+'分钟</b>　'+t+'<div class="row">'+['已到期','亲自完成','已替班','逾期补做'].map((l,k)=>input('job'+j+'k'+k,l)).join('')+'</div></div>').join('')+'</div><p><b>另计</b>　共同就医按全部实际门诊计，时长见<a href="#cost">交通明细</a>。'+(night?'本阶段建议父亲每'+unit+'负责约'+night+'小时夜间值守。值守期间的具体照护已算入主动任务，不重复加总。亲喂时接手抱放、换洗和安抚，确保有人清醒照护，必要时安排替班。':'出行和临时加诊由两人共同参加；病区限制进入时在允许区域等候。')+'</p><div class="row">'+input('appt','本期应同行次数')+input('joined','实际同行次数')+input('watch','到期值守小时')+input('served','实际值守小时')+input('cover','确认替班小时')+'</div><div class="tally" id="tally" aria-live="polite"></div><button id="clearwork">清空本阶段记录</button><h3>妈妈可能经历什么？</h3><p class="sub">看她自己的感受和功能变化。轻微、能进食和活动时可先做相应缓解；影响进食、睡眠、走路或工作就尽早联系医生。危险信号优先，不用等疼痛加重。</p>'+risks.map(([a,b,c,d,r])=>'<div class="risk"><b>'+a+'</b><p>'+b+'</p><p><strong>应对　</strong>'+c+'</p><p><strong>父亲接手　</strong>'+d+'</p><small>'+r.split(',').map(k=>'<a target="_blank" rel="noopener" href="'+ref[k][1]+'">'+ref[k][0]+'</a>').join('　')+'</small></div>').join('');
+el('viewphase').insertAdjacentHTML('afterbegin','<p class="call">'+(document.documentElement.lang==='en'?'Example only: all assigned work covered. Replace with actual counts. Does not create logged entries.':'履约示例预填为父亲全额承担，可改为实际次数。示例不生成真实打卡或罚款。')+'</p>');
+tasks.forEach(([n],j)=>{for(let k of [0,1])el('job'+j+'k'+k).value=n});
+el('watch').value=el('served').value=night;
+el('appt').value=el('joined').value=[1,1,1,1,1,0,0,0,1,1,1][s];
 for(let [k,v] of Object.entries(records[s]||{}))el(k).value=v;
 el('clearwork').onclick=()=>{if(confirm('清空当前阶段的完成记录？')){records[s]={};stage()}};count()
 }

@@ -20,6 +20,12 @@ $('goods').innerHTML=plans.map(([a,b,c,d,e],i)=>{
 let term=encodeURIComponent(a.replace('（历史报价）','')+' '+b.replace('示例 ',''));
 return '<details '+'open'+'><summary>采购'+(i+1)+' · '+a+' · '+b+'　<span class="note" id="qty'+i+'"></span></summary><p><a target="_blank" rel="noopener" href="'+(i===4?'https://item.jd.com/product/p9nYENi9-RZ4oh4pNG4Ypg.html':'https://search.jd.com/Search?keyword='+term)+'">京东'+(i===4?'商品':'搜索')+'</a>　<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q='+term+'">淘宝搜索</a>　'+(e?'<a target="_blank" rel="noopener" href="https://www.315jiage.cn/n'+e+'">历史价样本</a>':'耗材预算')+'</p><div class="row">'+field('use'+i,'每天用量（片/粒/抽）',i===0?1:0)+field('span'+i,'计划天数',i===0?180:30)+field('size'+i,'每盒/瓶/包数量',d)+field('have'+i,'已有片/粒/抽',0)+field('price'+i,'每盒/瓶/包元',c)+field('start'+i,'用量起算',todayBJ(),'date')+field('ordered'+i,'已下单日（可空）','','date')+'<label>发货渠道<select id="via'+i+'"><option value="jdtime">京东</option><option value="tbtime">淘宝</option></select></label><label>取件点<select id="point'+i+'"><option value="0">楼下柜</option><option value="1" selected>小区驿站</option><option value="2">街外驿站</option><option value="3">送上门</option></select></label></div><div id="eta'+i+'"></div></details>'}).join('');
 $('exportdates').onclick=downloadDates;
+plans.forEach((_,i)=>{
+ const d=$('ordered'+i),en=document.documentElement.lang==='en';
+ d.closest('label').firstChild.textContent=en?'Order date (example)':'下单日期示例';
+ d.value=todayBJ();d.disabled=true;
+ d.closest('label').insertAdjacentHTML('beforebegin','<label><input style="width:18px" type="checkbox" id="placed'+i+'">'+(en?'Already ordered':'实际已下单')+'</label>');
+});
 $('pack').innerHTML='<h2>待产包与宝宝用品</h2><section><p>建议32周先问病房提供什么，36周前装好。以下数量为家庭示例，按<a href="https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202407/t20240701_3733742.html">北京市卫健委清单</a>整理，非北医三院强制规格。</p>'+bag.map(([a,b])=>'<label style="display:flex;gap:10px;margin:10px 0"><input type="checkbox" style="width:20px;flex-shrink:0"><span><b>'+a+'</b>　'+b+'</span></label>').join('')+'</section>';
 $('trip').innerHTML='<h2>北京休假与出行窗口</h2><section><p>符合条件的北京女职工按98天＋60天模拟，男方陪产假15日。未找到代表北京单位实际休假长度的可靠平均值。在校生、难产、多胎及单位额外假期另核。顶部填生日或预产日后可联动。</p><div class="row">'+field('beforeDays','产前已休天数',15)+field('plusDays','另获批准天数',0)+'<button id="applyLeave">应用到返岗预算</button></div><p id="leaveview" class="call"></p><p><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261119_4952861.html">北京产假</a> · <a href="https://rsj.beijing.gov.cn/xxgk/tzgg/202203/P020220314332312298605.pdf">陪产假依据</a></p><h3>飞机 · 以国航实际承运为例</h3><p>不足36周需孕检报告或有效孕周证明并到人工柜台。已满36周、距预产期不超过4周、先兆流产、产后不足7天等不承运。婴儿须出生满14天。提前分别核验去程和返程，其他航司另查。<a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">国航运输总条件</a></p><p id="fly"></p><h3>高铁 · 按身体状况评估</h3><p>未查到全国统一禁乘孕周。<a href="https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html">12306所列36周</a>涉及无陪伴孕妇重点服务。夫妻同行也应预留步行和休息。长途超过4小时注意血栓风险，适时活动、补水。产后尤其剖宫产、既往血栓或活动受限者先问医生；有出血、破水、规律宫缩等先就医。<a href="https://www.cdc.gov/blood-clots/risk-factors/travel.html/">旅行血栓风险</a></p></section>';
 $('applyLeave').onclick=()=>{$('leave').value=remainingLeave();draw()};
@@ -30,17 +36,20 @@ function updatePlan(birth){
 const today=todayBJ(),trips=new Map();
 let spend=0,minutes=0;
 reminders=[];
+$('birth').closest('label').querySelector('small')?.remove();
+$('birth').closest('label').insertAdjacentHTML('beforeend','<small>'+(document.documentElement.lang==='en'?'Calculated date ':'采用日期 ')+birth+'</small>');
 plans.forEach((p,i)=>{
  const rate=val('use'+i),days=Math.floor(val('span'+i)),stock=val('have'+i),size=val('size'+i),start=$('start'+i).value;
- const output=$('eta'+i),badge=$('qty'+i);
+ $('ordered'+i).disabled=!$('placed'+i).checked;const output=$('eta'+i),badge=$('qty'+i);
  output.textContent='';
  if(!size||!start){badge.textContent='请补全包装数量和日期';return}
  const need=Math.ceil(Math.max(0,rate*days-stock)/size),cost=need*val('price'+i);
  spend+=cost;
  badge.textContent=need?need+'盒/包 · '+money(cost):rate?'库存够用':'待填用量';
  if(!need)return;
- let shortage=date(start,Math.floor(stock/rate)),lead=Math.ceil(val($('via'+i).value)),due=date(shortage,-lead-Math.ceil(val('buffer'))),ordered=$('ordered'+i).value;
+ let shortage=date(start,Math.floor(stock/rate)),lead=Math.ceil(val($('via'+i).value)),due=date(shortage,-lead-Math.ceil(val('buffer'))),ordered=$('placed'+i).checked?$('ordered'+i).value:'';
  let buy=ordered||(due<today?today:due),arrival=date(buy,lead),point=$('point'+i).value;
+ if(!$('placed'+i).checked)$('ordered'+i).value=buy;
  let trip=point=== '3'?0:2*val('walk'+point)+val('line'+point);
  if(!ordered)reminders.push([buy,'补货',i]);
  reminders.push([arrival,point==='3'?'查收':'核对取件码',i]);

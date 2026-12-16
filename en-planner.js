@@ -20,6 +20,12 @@ $('goods').innerHTML=plans.map(([a,b,c,d,e],i)=>{
 let term=encodeURIComponent(['斯利安 叶酸 31片','迪巧 成人钙 60片','速力菲 20片','纽曼思 成人 DHA 60粒','星鲨 维生素D 400单位 30粒','新生儿纸尿裤 NB','棉柔巾'][i]);
 return '<details '+'open'+'><summary>Item '+(i+1)+' · '+a+' · '+b+'　<span class="note" id="qty'+i+'"></span></summary><p><a target="_blank" rel="noopener" href="'+(i===4?'https://item.jd.com/product/p9nYENi9-RZ4oh4pNG4Ypg.html':'https://search.jd.com/Search?keyword='+term)+'">JD '+(i===4?'listing':'search')+'</a>　<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q='+term+'">Taobao search</a>　'+(e?'<a target="_blank" rel="noopener" href="https://www.315jiage.cn/n'+e+'">Price history</a>':'Sample cost')+'</p><div class="row">'+field('use'+i,'Units per day',i===0?1:0)+field('span'+i,'Days',i===0?180:30)+field('size'+i,'Units per pack',d)+field('have'+i,'Units in stock',0)+field('price'+i,'Pack price ¥',c)+field('start'+i,'Start date',todayBJ(),'date')+field('ordered'+i,'Order date if placed','','date')+'<label>Channel<select id="via'+i+'"><option value="jdtime">JD </option><option value="tbtime">Taobao</option></select></label><label>Pickup<select id="point'+i+'"><option value="0">Locker</option><option value="1" selected>Local desk</option><option value="2">Off-site desk</option><option value="3">Home delivery</option></select></label></div><div id="eta'+i+'"></div></details>'}).join('');
 $('exportdates').onclick=downloadDates;
+plans.forEach((_,i)=>{
+ const d=$('ordered'+i),en=document.documentElement.lang==='en';
+ d.closest('label').firstChild.textContent=en?'Order date (example)':'下单日期示例';
+ d.value=todayBJ();d.disabled=true;
+ d.closest('label').insertAdjacentHTML('beforebegin','<label><input style="width:18px" type="checkbox" id="placed'+i+'">'+(en?'Already ordered':'实际已下单')+'</label>');
+});
 $('pack').innerHTML='<h2>Hospital bag and baby supplies</h2><section><p>Check ward supplies around week 32 and pack by 36. Quantities are examples based on <a href="https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202407/t20240701_3733742.html">Beijing maternity guidance</a>, subject to ward rules.</p>'+bag.map(([a,b])=>'<label style="display:flex;gap:10px;margin:10px 0"><input type="checkbox" style="width:20px;flex-shrink:0"><span><b>'+a+'</b>　'+b+'</span></label>').join('')+'</section>';
 $('trip').innerHTML='<h2>Leave and travel in Beijing</h2><section><p>Eligible employees are modelled at 98 + 60 days. Paternity leave is 15 days. No representative average found. Check university policy and extensions. Enter birth date above.</p><div class="row">'+field('beforeDays','Days before birth',15)+field('plusDays','Extra approved days',0)+'<button id="applyLeave">Apply to budget</button></div><p id="leaveview" class="call"></p><p><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261119_4952861.html">Beijing leave</a> · <a href="https://rsj.beijing.gov.cn/xxgk/tzgg/202203/P020220314332312298605.pdf">Paternity leave</a></p><h3>Flying with Air China</h3><p>Before 36 weeks bring maternity records or a valid gestational certificate and check in at the counter. Restrictions include 36 weeks or more, within four weeks of due date, threatened miscarriage and less than seven days postpartum. Infants must be at least 14 days old. Verify both flights and operating carrier.<a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">Air China terms</a></p><p id="fly"></p><h3>High-speed trains</h3><p>No universal pregnancy cutoff found. The <a href="https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html">12306 threshold at 36 weeks</a> concerns assistance for unaccompanied passengers. Allow breaks and movement, especially over four hours. Seek advice after surgery, clots or limited mobility. Seek care before travel for bleeding, leaking waters or regular contractions.<a href="https://www.cdc.gov/blood-clots/risk-factors/travel.html/">Travel clot risk</a></p></section>';
 $('applyLeave').onclick=()=>{$('leave').value=remainingLeave();draw()};
@@ -30,17 +36,20 @@ function updatePlan(birth){
 const today=todayBJ(),trips=new Map();
 let spend=0,minutes=0;
 reminders=[];
+$('birth').closest('label').querySelector('small')?.remove();
+$('birth').closest('label').insertAdjacentHTML('beforeend','<small>'+(document.documentElement.lang==='en'?'Calculated date ':'采用日期 ')+birth+'</small>');
 plans.forEach((p,i)=>{
  const rate=val('use'+i),days=Math.floor(val('span'+i)),stock=val('have'+i),size=val('size'+i),start=$('start'+i).value;
- const output=$('eta'+i),badge=$('qty'+i);
+ $('ordered'+i).disabled=!$('placed'+i).checked;const output=$('eta'+i),badge=$('qty'+i);
  output.textContent='';
  if(!size||!start){badge.textContent='Enter pack size and date';return}
  const need=Math.ceil(Math.max(0,rate*days-stock)/size),cost=need*val('price'+i);
  spend+=cost;
  badge.textContent=need?need+' packs · '+money(cost):rate?'Stock sufficient':'Enter use';
  if(!need)return;
- let shortage=date(start,Math.floor(stock/rate)),lead=Math.ceil(val($('via'+i).value)),due=date(shortage,-lead-Math.ceil(val('buffer'))),ordered=$('ordered'+i).value;
+ let shortage=date(start,Math.floor(stock/rate)),lead=Math.ceil(val($('via'+i).value)),due=date(shortage,-lead-Math.ceil(val('buffer'))),ordered=$('placed'+i).checked?$('ordered'+i).value:'';
  let buy=ordered||(due<today?today:due),arrival=date(buy,lead),point=$('point'+i).value;
+ if(!$('placed'+i).checked)$('ordered'+i).value=buy;
  let trip=point=== '3'?0:2*val('walk'+point)+val('line'+point);
  if(!ordered)reminders.push([buy,'Restock',i]);
  reminders.push([arrival,point==='3'?'Receive':'Check code',i]);

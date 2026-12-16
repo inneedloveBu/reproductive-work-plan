@@ -7,10 +7,15 @@ const sources=[
 $('links').innerHTML=sources.map(([a,b])=>'<li><a target="_blank" rel="noopener" href="'+b+'">'+a+'</a></li>').join('');
 const prod=[['Slian folic acid','0.4 mg × 31',14,31,'80919'],['D-Cal calcium D3','60 tablets',48.88,60,'86114'],['Ferrous succinate','0.1 g × 20',23.74,20,'80123'],['Newmans DHA','60 capsules',516,60,'197393'],['Xingsha vitamin D','400 IU × 30',17.11,30,'144609/comment/buyer']];
 mountPlan();
+$('lmp').value=todayBJ();
+$('birth').value=date($('lmp').value,280);
+$('lmp').oninput=()=>{$('birth').value=date($('lmp').value,280)};
+$('birth').closest('label').firstChild.textContent=document.documentElement.lang==='en'?'Estimated due date / actual birth':'推算预产日／实际生日';
+$('postparams').insertAdjacentHTML('afterend','<small>'+(document.documentElement.lang==='en'?'Example only: ¥3,000 hospital, ¥500 monthly supplies, no paid carer. LMP defaults to today in Beijing.':'预算示例：住院自付3000元，耗材每月500元，父亲照护h 外援费为0。末次月经默认北京当天。以上非统计均价。')+'</small>');
 function fields(target,items){$(target).innerHTML=items.map(([id,name,val])=>'<label>'+name+'<input id="'+id+'" type="number" min="0" value="'+val+'"></label>').join('')}
 fields('params',[['cut','Taxi from week',28],['bus','Bus one way',50],['taxi','Taxi one way',25],['walkb','Bus stop to gate',4],['walkt','Drop-off to gate',3],['gate','Gate to clinic',8],['bf','Bus return ¥',16],['tf','Taxi return ¥',50],['extra','Extra waiting',0],['snack','Snacks for two ¥',20],['lunch','Meal for two ¥',55],['rest','Break per trip',10],['late','Late extra break',15],['again','Extra trips',0],['againfee','Medical per extra trip ¥',200]]);
 $('params').insertAdjacentHTML('beforeend','<label>First clinic<select id="first"><option value="0">Chaoyang MCH</option><option value="1">PKU Third</option></select></label><label>First visit ¥<input id="pre" type="number" min="0" value="300"></label>');
-fields('postparams',[['hospital','Delivery out of pocket ¥',0],['days','Inpatient days',3],['room','Daily extras ¥',90],['ride','Transport ¥',120],['check','Postnatal trips',3],['per','Hours per person',3],['pcost','Cost per trip ¥',120],['diet','Daily extra meals ¥',15],['care','Care before return ¥',0],['supply','Feeding and supplies/month ¥',0]]);
+fields('postparams',[['hospital','Delivery out of pocket ¥',3000],['days','Inpatient days',3],['room','Daily extras ¥',90],['ride','Transport ¥',120],['check','Postnatal trips',3],['per','Hours per person',3],['pcost','Cost per trip ¥',120],['diet','Daily extra meals ¥',15],['care','Care before return ¥',0],['supply','Feeding and supplies/month ¥',500]]);
 let idx=0,timer=null;
 const val=id=>Math.max(0,Number($(id).value)||0),fmt=n=>Math.floor(n/60)+'h '+Math.round(n%60)+'m',money=n=>'¥'+n.toLocaleString('zh-CN',{maximumFractionDigits:2}),title=i=>i?weeks[i]+' wk':'Planning';
 function date(base,days=0,m=0){if(!base)return '';let d=new Date(base+'T00:00:00Z'),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+m);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate())+days);return d.toISOString().slice(0,10)}
