@@ -4,7 +4,7 @@ const link=document.getElementById('langSwitch'),key='reproductive-work-plan-han
 const inputs=()=>Array.from(document.querySelectorAll('input,select'));
 link.onclick=()=>{
  const fields=inputs().map(x=>x.type==='checkbox'?x.checked:x.value);
- const state={fields,care:window.familyCare.get(),idx,work:workLog.get(),opened:Array.from(document.querySelectorAll('details'),d=>d.open),time:Date.now()};
+ const state={fields,pos:journey.get(),care:window.familyCare.get(),idx,work:workLog.get(),opened:Array.from(document.querySelectorAll('details'),d=>d.open),time:Date.now()};
  try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}
 };
 try{
@@ -17,6 +17,6 @@ try{
  inputs().forEach((x,j)=>{if(x.type==='checkbox')x.checked=saved.fields[j];else x.value=saved.fields[j]});
  workLog.restore(saved.work);idx=saved.idx;
  document.querySelectorAll('details').forEach((d,i)=>d.open=saved.opened[i]);
- draw();window.familyCare.refresh();
+ draw();journey.set(saved.pos);window.familyCare.refresh();
 }catch{}
 })();

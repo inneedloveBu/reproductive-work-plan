@@ -6,7 +6,7 @@ const bag=[
 ['证件袋','夫妻身份证、医保凭证、母子健康手册、产科病历、检查报告、用药和过敏记录'],
 ['妈妈住院','前开睡衣2套、内裤及哺乳内衣、洗漱包、防滑拖鞋、水杯和吸管、产妇卫生巾、护理垫各1小包'],
 ['宝宝出院','新生儿衣物2套、适季包被、NB尿裤小包、棉柔巾、车用安全提篮或新生儿安全座椅'],
-['爸爸负责','充电器、纸巾、换洗衣物、陪护餐水、夜间入口及备用联系人；每周检查证件位置'],
+['父亲负责','充电器、纸巾、换洗衣物、陪护餐水、夜间入口及备用联系人；每周检查证件位置'],
 ['回家首月','独立婴儿床和硬实平整床垫、床单2条、体温计、清洁用品；按喂养需要备奶瓶及清洁工具，不囤配方奶'],
 ['满6个月后','稳固餐椅、小碗软勺、饮水杯、第一颗牙萌出后备儿童牙刷；会移动前固定家具和防坠落']];
 let plans=[],reminders=[];
@@ -15,15 +15,15 @@ return '<label>'+label+'<input id="'+id+'" type="'+type+'" '+(type==='number'?'m
 function mountPlan(){
 plans=prod.map(x=>[...x]);plans[4][2]=16.8;
 plans.push(['新生儿纸尿裤 NB','示例 52片',65,52],['棉柔巾','示例 100抽',12,100]);
-$('shoppingPlan').innerHTML='<h3>补货、到货与爸爸取件工时</h3><p>示范按180天叶酸计算，其他补剂待医嘱确认。宝宝维D仅在儿保确认后填每天实际粒数，核对配方奶及复合制剂，勿把毫克或国际单位填成粒数。每个商品独立填写计划期和库存。首日默认为今天，可改为预计启用日。</p><div class="row">'+field('buffer','余量预留天数',5)+field('jdtime','京东预计天数',2)+field('tbtime','淘宝预计天数',4)+'</div><div class="grid">'+['楼下柜','小区驿站','街外驿站'].map((a,j)=>'<div><b>北京示例 · '+a+'</b><div class="row">'+field('walk'+j,'单程分钟',[3,7,13][j])+field('line'+j,'排队取件分钟',[2,5,8][j])+'</div></div>').join('')+'</div><p class="sub">点位与运输天数为假设。京东、淘宝搜索按品牌规格打开；样本为第三方历史价，星鲨取京东页面展示价，耗材为预算占位。核对店铺、批准文号、规格、运费和结算价后再填。库存刚好覆盖计划期时不会安排采购。</p><div id="goods"></div><div id="shopping" class="call"></div><button id="exportdates" type="button">导出补货与取件提醒（.ics）</button><p class="sub">导入个人日历后由日历通知，默认北京上午9点检查物流。预计到货并非取件码，收到实际通知再去。日期或库存改变后请替换旧提醒，不会自动同步。导出仅含采购编号，不含姓名地址。</p>';
+$('shoppingPlan').innerHTML='<h3>补货、到货与父亲取件工时</h3><p>示范按180天叶酸计算，其他补剂待医嘱确认。宝宝维D仅在儿保确认后填每天实际粒数，核对配方奶及复合制剂，勿把毫克或国际单位填成粒数。每个商品独立填写计划期和库存。首日默认为今天，可改为预计启用日。</p><div class="row">'+field('buffer','余量预留天数',5)+field('jdtime','京东预计天数',2)+field('tbtime','淘宝预计天数',4)+'</div><div class="grid">'+['楼下柜','小区驿站','街外驿站'].map((a,j)=>'<div><b>北京示例 · '+a+'</b><div class="row">'+field('walk'+j,'单程分钟',[3,7,13][j])+field('line'+j,'排队取件分钟',[2,5,8][j])+'</div></div>').join('')+'</div><p class="sub">点位与运输天数为假设。京东、淘宝搜索按品牌规格打开；样本为第三方历史价，星鲨取京东页面展示价，耗材为预算占位。核对店铺、批准文号、规格、运费和结算价后再填。库存刚好覆盖计划期时不会安排采购。</p><div id="goods"></div><div id="shopping" class="call"></div><button id="exportdates" type="button">导出补货与取件提醒（.ics）</button><p class="sub">导入个人日历后由日历通知，默认北京上午9点检查物流。预计到货并非取件码，收到实际通知再去。日期或库存改变后请替换旧提醒，不会自动同步。导出仅含采购编号，不含姓名地址。</p>';
 $('goods').innerHTML=plans.map(([a,b,c,d,e],i)=>{
 let term=encodeURIComponent(a.replace('（历史报价）','')+' '+b.replace('示例 ',''));
-return '<details '+(!i?'open':'')+'><summary>采购'+(i+1)+' · '+a+' · '+b+'　<span class="note" id="qty'+i+'"></span></summary><p><a target="_blank" rel="noopener" href="'+(i===4?'https://item.jd.com/product/p9nYENi9-RZ4oh4pNG4Ypg.html':'https://search.jd.com/Search?keyword='+term)+'">京东'+(i===4?'商品':'搜索')+'</a>　<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q='+term+'">淘宝搜索</a>　'+(e?'<a target="_blank" rel="noopener" href="https://www.315jiage.cn/n'+e+'">历史价样本</a>':'耗材预算')+'</p><div class="row">'+field('use'+i,'每天用量（片/粒/抽）',i===0?1:0)+field('span'+i,'计划天数',i===0?180:30)+field('size'+i,'每盒/瓶/包数量',d)+field('have'+i,'已有片/粒/抽',0)+field('price'+i,'每盒/瓶/包元',c)+field('start'+i,'用量起算',todayBJ(),'date')+field('ordered'+i,'已下单日（可空）','','date')+'<label>发货渠道<select id="via'+i+'"><option value="jdtime">京东</option><option value="tbtime">淘宝</option></select></label><label>取件点<select id="point'+i+'"><option value="0">楼下柜</option><option value="1" selected>小区驿站</option><option value="2">街外驿站</option><option value="3">送上门</option></select></label></div><div id="eta'+i+'"></div></details>'}).join('');
+return '<details '+'open'+'><summary>采购'+(i+1)+' · '+a+' · '+b+'　<span class="note" id="qty'+i+'"></span></summary><p><a target="_blank" rel="noopener" href="'+(i===4?'https://item.jd.com/product/p9nYENi9-RZ4oh4pNG4Ypg.html':'https://search.jd.com/Search?keyword='+term)+'">京东'+(i===4?'商品':'搜索')+'</a>　<a target="_blank" rel="noopener" href="https://s.taobao.com/search?q='+term+'">淘宝搜索</a>　'+(e?'<a target="_blank" rel="noopener" href="https://www.315jiage.cn/n'+e+'">历史价样本</a>':'耗材预算')+'</p><div class="row">'+field('use'+i,'每天用量（片/粒/抽）',i===0?1:0)+field('span'+i,'计划天数',i===0?180:30)+field('size'+i,'每盒/瓶/包数量',d)+field('have'+i,'已有片/粒/抽',0)+field('price'+i,'每盒/瓶/包元',c)+field('start'+i,'用量起算',todayBJ(),'date')+field('ordered'+i,'已下单日（可空）','','date')+'<label>发货渠道<select id="via'+i+'"><option value="jdtime">京东</option><option value="tbtime">淘宝</option></select></label><label>取件点<select id="point'+i+'"><option value="0">楼下柜</option><option value="1" selected>小区驿站</option><option value="2">街外驿站</option><option value="3">送上门</option></select></label></div><div id="eta'+i+'"></div></details>'}).join('');
 $('exportdates').onclick=downloadDates;
 $('pack').innerHTML='<h2>待产包与宝宝用品</h2><section><p>建议32周先问病房提供什么，36周前装好。以下数量为家庭示例，按<a href="https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202407/t20240701_3733742.html">北京市卫健委清单</a>整理，非北医三院强制规格。</p>'+bag.map(([a,b])=>'<label style="display:flex;gap:10px;margin:10px 0"><input type="checkbox" style="width:20px;flex-shrink:0"><span><b>'+a+'</b>　'+b+'</span></label>').join('')+'</section>';
-$('trip').innerHTML='<h2>北京休假与出行窗口</h2><section><p>符合条件的北京女职工按98天＋60天模拟，男方陪产假15日。未找到代表北京单位实际休假长度的可靠平均值。在校生、难产、多胎及单位额外假期另核。下方填生日或预产日后可联动。</p><div class="row">'+field('beforeDays','产前已休天数',15)+field('plusDays','另获批准天数',0)+'<button id="applyLeave">应用到返岗预算</button></div><p id="leaveview" class="call"></p><p><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261119_4952861.html">北京产假</a> · <a href="https://rsj.beijing.gov.cn/xxgk/tzgg/202203/P020220314332312298605.pdf">陪产假依据</a></p><h3>飞机 · 以国航实际承运为例</h3><p>不足36周需孕检报告或有效孕周证明并到人工柜台。已满36周、距预产期不超过4周、先兆流产、产后不足7天等不承运。婴儿须出生满14天。提前分别核验去程和返程，其他航司另查。<a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">国航运输总条件</a></p><p id="fly"></p><h3>高铁 · 按身体状况评估</h3><p>未查到全国统一禁乘孕周。<a href="https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html">12306所列36周</a>涉及无陪伴孕妇重点服务。夫妻同行也应预留步行和休息。长途超过4小时注意血栓风险，适时活动、补水。产后尤其剖宫产、既往血栓或活动受限者先问医生；有出血、破水、规律宫缩等先就医。<a href="https://www.cdc.gov/blood-clots/risk-factors/travel.html/">旅行血栓风险</a></p></section>';
+$('trip').innerHTML='<h2>北京休假与出行窗口</h2><section><p>符合条件的北京女职工按98天＋60天模拟，男方陪产假15日。未找到代表北京单位实际休假长度的可靠平均值。在校生、难产、多胎及单位额外假期另核。顶部填生日或预产日后可联动。</p><div class="row">'+field('beforeDays','产前已休天数',15)+field('plusDays','另获批准天数',0)+'<button id="applyLeave">应用到返岗预算</button></div><p id="leaveview" class="call"></p><p><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261119_4952861.html">北京产假</a> · <a href="https://rsj.beijing.gov.cn/xxgk/tzgg/202203/P020220314332312298605.pdf">陪产假依据</a></p><h3>飞机 · 以国航实际承运为例</h3><p>不足36周需孕检报告或有效孕周证明并到人工柜台。已满36周、距预产期不超过4周、先兆流产、产后不足7天等不承运。婴儿须出生满14天。提前分别核验去程和返程，其他航司另查。<a href="https://webresource.airchina.com.cn/zh-CN/content/c/2026-04-20/29105.shtml">国航运输总条件</a></p><p id="fly"></p><h3>高铁 · 按身体状况评估</h3><p>未查到全国统一禁乘孕周。<a href="https://kyfw.12306.cn/otn/gonggao/specialKeyPassengers.html">12306所列36周</a>涉及无陪伴孕妇重点服务。夫妻同行也应预留步行和休息。长途超过4小时注意血栓风险，适时活动、补水。产后尤其剖宫产、既往血栓或活动受限者先问医生；有出血、破水、规律宫缩等先就医。<a href="https://www.cdc.gov/blood-clots/risk-factors/travel.html/">旅行血栓风险</a></p></section>';
 $('applyLeave').onclick=()=>{$('leave').value=remainingLeave();draw()};
-$('shots').innerHTML='<h2>入园之前 · 按月龄核对预防接种证</h2><section><p>前几个月的频繁到访往往包括疫苗，常规儿保不要求每月一次。胎龄、联合疫苗、既往剂次和接种禁忌交门诊核对。下表日期是月龄到达日，不是预约。乙脑和甲肝的减毒与灭活程序不同，乙脑灭活起始含两剂，按门诊排期。</p><table><thead><tr><th>月龄</th><th>任务</th><th>核对疫苗</th></tr></thead><tbody id="shotrows"></tbody></table><p>入园前先带接种证到社区核对适龄剂次，按安排补种并按园方要求提交查验材料。尚未到龄的剂次不提前打，非免疫规划疫苗不作为统一入园条件。接种后按门诊要求留观。</p><a href="https://www.cqcdc.cn/uploads/ueditor/file/20260708/1783502527109709.pdf">国家程序表（2026）</a> · <a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261215_4992887.html">北京接种说明</a> · <a href="https://www.bjfsh.gov.cn/zhxw/fsdt/202308/t20230825_40065753.shtml">入园查验</a></section>';
+$('shots').innerHTML='<h2>入园之前 · 按月龄核对预防接种证</h2><section><p>前几个月的频繁到访往往包括疫苗，常规儿保不要求每月一次。胎龄、联合疫苗、既往剂次和接种禁忌交门诊核对。时间线日期是月龄到达日，不是预约。乙脑和甲肝的减毒与灭活程序不同，乙脑灭活起始含两剂，按门诊排期。</p><p>入园前先带接种证到社区核对适龄剂次，按安排补种并按园方要求提交查验材料。尚未到龄的剂次不提前打，非免疫规划疫苗不作为统一入园条件。接种后按门诊要求留观。</p><a href="https://www.cqcdc.cn/uploads/ueditor/file/20260708/1783502527109709.pdf">国家程序表（2026）</a> · <a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202612/t20261215_4992887.html">北京接种说明</a> · <a href="https://www.bjfsh.gov.cn/zhxw/fsdt/202308/t20230825_40065753.shtml">入园查验</a></section>';
 }
 function remainingLeave(){return Math.max(1,158+Math.floor(val('plusDays'))-Math.floor(val('beforeDays')))}
 function updatePlan(birth){
@@ -37,7 +37,7 @@ plans.forEach((p,i)=>{
  if(!size||!start){badge.textContent='请补全包装数量和日期';return}
  const need=Math.ceil(Math.max(0,rate*days-stock)/size),cost=need*val('price'+i);
  spend+=cost;
- badge.textContent=need?need+'盒/包 · '+money(cost):rate?'库存够用':'未启用';
+ badge.textContent=need?need+'盒/包 · '+money(cost):rate?'库存够用':'待填用量';
  if(!need)return;
  let shortage=date(start,Math.floor(stock/rate)),lead=Math.ceil(val($('via'+i).value)),due=date(shortage,-lead-Math.ceil(val('buffer'))),ordered=$('ordered'+i).value;
  let buy=ordered||(due<today?today:due),arrival=date(buy,lead),point=$('point'+i).value;
@@ -45,15 +45,15 @@ plans.forEach((p,i)=>{
  if(!ordered)reminders.push([buy,'补货',i]);
  reminders.push([arrival,point==='3'?'查收':'核对取件码',i]);
  if(trip)trips.set(point+'-'+arrival,trip);
- output.textContent='需求 '+(rate*days).toFixed(1)+'，现有库存预计首个不足日 '+shortage+'。'+(ordered?'已下单 '+ordered:due<=today?'现在补货':'建议下单 '+due)+'，预计 '+arrival+(trip?' 核对取件码，爸爸往返约'+trip+'分钟。':' 查收。')+(arrival>shortage?'预计有缺口，先核实附近药房或咨询医生，不擅自更改用量。':'')+(ordered&&arrival<=today?'已到预计日，请核实是否入库。':'');
+ output.textContent='需求 '+(rate*days).toFixed(1)+'，现有库存预计首个不足日 '+shortage+'。'+(ordered?'已下单 '+ordered:due<=today?'现在补货':'建议下单 '+due)+'，预计 '+arrival+(trip?' 核对取件码，父亲往返约'+trip+'分钟。':' 查收。')+(arrival>shortage?'预计有缺口，先核实附近药房或咨询医生，不擅自更改用量。':'')+(ordered&&arrival<=today?'已到预计日，请核实是否入库。':'');
 });
 for(const t of trips.values())minutes+=t;
-$('shopping').textContent='计划采购 '+money(spend)+' · 爸爸取件 '+trips.size+' 趟，约 '+minutes+' 分钟。同一天同一点合并，按每种商品一次买齐。运费另计，耗材不要再填入同一时期的月度预算。';
+$('shopping').textContent='计划采购 '+money(spend)+' · 父亲取件 '+trips.size+' 趟，约 '+minutes+' 分钟。同一天同一点合并，按每种商品一次买齐。运费另计，耗材不要再填入同一时期的月度预算。';
 $('exportdates').disabled=!reminders.length;
-$('leaveview').textContent='模拟产后剩余 '+remainingLeave()+' 天。'+(birth?'起休 '+date(birth,-Math.floor(val('beforeDays')))+'，拟返岗 '+date(birth,remainingLeave())+'。':'请在下方选择生日。')+'当前家庭预算按 '+val('leave')+' 天。';
+$('leaveview').textContent='模拟产后剩余 '+remainingLeave()+' 天。'+(birth?'起休 '+date(birth,-Math.floor(val('beforeDays')))+'，拟返岗 '+date(birth,remainingLeave())+'。':'请在顶部选择生日。')+'当前家庭预算按 '+val('leave')+' 天。';
 let due=$('lmp').value?date($('lmp').value,280):'';
 $('fly').textContent=(due?'按末次月经估计自 '+date(due,-28)+' 起达到国航限制。':'')+($('birth').value?'若填写的是实际生日，妈妈至早 '+date(birth,7)+'、宝宝至早 '+date(birth,14)+' 达到上述时间门槛。':'')+'达到门槛不等于医学上适宜出行。';
-$('shotrows').innerHTML=shots.map(([m,t,v])=>'<tr><th>'+m+'个月<br><small>'+date(birth,0,m)+'</small></th><td>'+t+'</td><td>'+v+'</td></tr>').join('');
+
 return spend;
 }
 function downloadDates(){
