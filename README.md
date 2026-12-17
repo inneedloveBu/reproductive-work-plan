@@ -2,6 +2,14 @@
 
 [打开中文版](https://inneedlovebu.github.io/reproductive-work-plan/) · [Open in English](https://inneedlovebu.github.io/reproductive-work-plan/en.html)
 
+[时间轴与每日打卡](https://inneedlovebu.github.io/reproductive-work-plan/#desk) · [外卖、快递与月结](https://inneedlovebu.github.io/reproductive-work-plan/#bills) · [退出安排与文书](https://inneedlovebu.github.io/reproductive-work-plan/#exitplan)
+
+[Daily workspace](https://inneedlovebu.github.io/reproductive-work-plan/en.html#desk) · [Monthly accounts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#bills) · [Exit plans & drafts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#exitplan)
+
+每天记订单，周日核票，月底对账，次月 5 日前登记转账。未结余额滚入下月。现金分摊逐笔约定。账本仅保存在当前浏览器，文书草稿请自行下载。
+
+Log orders daily, review receipts on Sundays, reconcile monthly and record transfers by the 5th. Balances carry forward. Agree cash shares per order. Accounts stay in this browser. Download drafts before leaving.
+
 ## 从备孕到孩子三岁，父亲每天要做什么？
 
 一次糖耐检查，算上公交往返、候诊和抽血，两个人各要留出六个多小时。孩子到了一岁半，体检、接种、备餐和户外活动又要排进同一个月。谁提前预约？谁带孩子出门？当天夜里谁值守？

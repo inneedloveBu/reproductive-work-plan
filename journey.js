@@ -41,6 +41,7 @@ function render(){
  }
  if(m!=null)dad+=' '+childPlan.routine(m)+' '+childPlan.slot(m)+' '+childPlan.activity(m);
  const titles=[L('身体检查','Health'),a!=null?L('抽血与化验','Tests'):L('预防接种','Vaccines'),L('饮食与补剂','Nutrition'),L('父亲任务','Father’s tasks')];
+ $('openWork').dataset.stage=phase;
  $('moment').innerHTML='<h2>'+s.name+'　<small>'+(s.d||'')+'</small></h2><div class="grid">'+[exam,shot,food,dad].map((x,j)=>'<div><b>'+titles[j]+'</b><p>'+x+'</p></div>').join('')+'</div>';
  $('openVisit').textContent=a!=null?L('看本次明细','Visit details'):L('查接种依据','Vaccine guide');
 }

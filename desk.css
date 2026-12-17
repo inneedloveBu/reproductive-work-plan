@@ -1,0 +1,28 @@
+body{background:#edf5fc;color:#203d59}
+nav{max-width:1320px;gap:12px;padding:10px 2%}
+#desk{max-width:1320px;margin:auto;padding:0 2%;font:15px/1.65 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+#desk .mast{background:radial-gradient(ellipse at 90% 120%,#acf1eb 0%,transparent 42%),linear-gradient(115deg,#164980,#368bca);color:white;padding:22px 4%;border-radius:16px 16px 0 0}
+#desk h1{font-size:clamp(21px,3vw,34px);margin:5px 0 12px;max-width:none}
+#desk a{color:#165d94}#desk .mast a{display:inline-block;background:#ffffffed;padding:5px 13px;margin:3px;border-radius:6px;text-decoration:none;font-weight:bold}
+#desk .columns{display:grid;grid-template-columns:19% 1fr 28%;gap:14px}
+#desk .pane{margin:14px 0 0;background:white;border:1px solid #bad3e9;box-shadow:0 4px 10px #2153890b;padding:16px;min-width:0;border-radius:9px}
+#desk h3{background:linear-gradient(white,#deefff);padding:10px 16px;color:#124d80;font-size:17px;margin:-16px -16px 14px;border-bottom:1px solid #bad3e9;border-radius:9px 9px 0 0}
+#desk h2{font-size:21px;margin:0 0 10px;color:#164980}
+#desk button{background:#1767ac;color:white;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+#desk #rail{height:475px;overflow:auto;position:relative}
+#desk #rail button{display:block;width:100%;text-align:left;background:white;color:#315877;border-left:3px solid #dbe9f8;border-radius:0}
+#desk #rail button:hover,#desk #rail button[aria-pressed=true]{background:#e1f1ff;border-color:#2476be;color:#124781;font-weight:bold}
+#desk form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;align-items:end}
+#desk #billform{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+#desk .wide{grid-column:1/-1}
+#desk label{min-width:0;font-size:14px;color:#34597d}
+#desk [hidden]{display:none}
+#desk input,#desk select,#desk textarea{display:block;width:100%;min-width:0;max-width:100%;padding:9px;border:1px solid #b4cde4;border-radius:6px;background:#f9fcff;color:#183851;font:inherit}
+#desk output,#desk #balance,#desk #estimate,#desk #mini{display:block;color:#125786;font-weight:bold;background:#e7f5ff;padding:10px;margin:10px 0}
+#desk output:empty{display:none}
+#desk #shelf a{display:block;text-decoration:none;border-top:1px dashed #b4cde4;padding:6px 0}
+#desk small{display:block;font-size:13px;color:inherit}
+#desk #lines div{padding:8px;border-bottom:1px solid #dbe9f8}
+#desk #lines button{padding:4px 9px;margin-left:10px}
+#desk textarea{margin-bottom:12px}
+@media(max-width:850px){#desk .columns{grid-template-columns:100%}#desk #rail{height:130px}#desk .columns{gap:0}#desk .pane{padding:12px}#desk h3{margin:-12px -12px 10px}}

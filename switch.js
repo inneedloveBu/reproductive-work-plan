@@ -1,7 +1,7 @@
 // Carry a single handoff in the current tab. No data enters a URL or server.
 (()=>{
 const link=document.getElementById('langSwitch'),key='reproductive-work-plan-handoff';
-const inputs=()=>Array.from(document.querySelectorAll('input,select'));
+const inputs=()=>Array.from(document.querySelectorAll('input,select')).filter(x=>!x.closest('#desk'));
 link.onclick=()=>{
  const fields=inputs().map(x=>x.type==='checkbox'?x.checked:x.value);
  const state={fields,pos:journey.get(),care:window.familyCare.get(),idx,work:workLog.get(),opened:Array.from(document.querySelectorAll('details'),d=>d.open),time:Date.now()};
