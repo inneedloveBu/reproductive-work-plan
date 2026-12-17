@@ -6,7 +6,7 @@ const bag=[
 ['Documents','Both IDs, insurance, maternity booklet, notes, reports, medicines and allergies'],
 ['Mother','Two front-opening outfits, underwear, nursing bra, wash kit, non-slip slippers, cup, straw and maternity pads'],
 ['Baby','Two outfits, weather-appropriate wrap, newborn nappies, wipes and infant car seat'],
-['Father','Charger, tissues, spare clothes, water, meals, night entrance and backup contact. Check documents weekly.'],
+['Support supplies','Charger, tissues, spare clothes, water, meals, night entrance and backup contact. Check documents weekly.'],
 ['First month','Separate cot, firm flat mattress, two sheets, thermometer, cleaning and feeding supplies as needed'],
 ['Six months onward','Stable highchair, bowl, soft spoon, cup, toothbrush from first tooth, secure furniture before crawling']];
 let plans=[],reminders=[];

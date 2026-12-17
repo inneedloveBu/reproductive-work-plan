@@ -5,8 +5,8 @@ const workLog=(()=>{
  let db={rows:[],stage:0,stamp:0},ok=true;
  try{db=JSON.parse(localStorage.getItem(key))||db}catch{ok=false}
  const q=id=>root.querySelector('#'+id);
- const extra=[t('共同就医','Joint visit'),t('取件与采购','Pickup and shopping'),t('夜间值守（另计）','Night duty (separate)')];
- const tasks=()=>[...stages[db.stage][3],...extra.map((x,i)=>[0,[180,20,60][i],x])];
+ const extra=[t('共同就医','Joint visit'),t('取件与采购','Pickup and shopping'),t('夜间值守（另计）','Night duty (separate)'),t('带孩子户外活动','Outdoor play')];
+ const tasks=()=>[...stages[db.stage][3],...extra.map((x,i)=>[0,[180,20,60,30][i],x])];
  const choices=[t('父亲完成','Father'),t('父亲补做','Father, late'),t('代父亲完成','Cover for father')];
  const rowTitle=r=>stages[r.s][3][r.j]?.[2]||extra[r.j-stages[r.s][3].length];
  root.innerHTML='<h3>'+t('劳动打卡 · 时间、趟数与参考价值','Work log · Time, trips and estimates')+'</h3><div class="row"><label>'+t('阶段','Stage')+'<select id="phaseLog">'+stages.map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('')+'</select></label><label>'+t('工作日期（北京）','Work date (Beijing)')+'<input style="width:auto" type="date" id="logDay" value="'+today()+'" max="'+today()+'"></label></div><div id="workstats" class="rule" aria-live="polite"></div><div id="worklist"></div><form id="logform" class="row"><label style="width:100%">'+t('工作项目','Task')+'<select id="taskLog" style="width:100%;min-width:0"></select></label><label>'+t('完成方式','Completed by')+'<select id="logWho">'+choices.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></label><label>'+t('实际分钟','Minutes worked')+'<input id="actual" type="number" min="1" max="1440" required></label><button class="on" type="submit">'+t('完成一次打卡','Log one completion')+'</button></form><p class="sub" id="lognotice"></p><details><summary>'+t('全部打卡记录与导出','All entries and export')+'</summary><button id="exportlog">CSV</button><div id="loghistory"></div></details><p class="sub">'+t('周计划从周一开始，日计划按当天。剩余次数不等于拖欠。替班计入覆盖，不算父亲工时。值守和主动劳动分开统计。下面的履约试算独立填写。仅本浏览器保存打卡，清除站点数据会丢失。','Weeks start Monday. Remaining tasks are not necessarily overdue. Cover counts toward targets only. Standby is separate. The accountability scenario below is independent. Logs stay in this browser until site data is cleared.')+'</p>';
@@ -17,7 +17,7 @@ const nameOf=i=>categories[i][en?1:0];
 const tag=r=>categories[r.k][2];
 const fmtPrice=n=>n==null?t('未计价','Unpriced'):'¥'+Number(n).toFixed(2);
 const noRef=t('缺少可比的男性从业者分项报价，未计价','No comparable male-provider quote used. Unpriced.');
-root.insertAdjacentHTML('afterbegin','<h3>'+t('父亲负责家务和育儿 · 母亲照顾自己','Father leads care · Mother prioritises recovery')+'</h3><p class="sub">'+t('母亲按需要进食、睡眠、就医和自我照护，不设考核或罚款。母亲自理不计工时，仅自愿承担少量育儿。除此以外，家务、跑腿、安排预约和照顾孩子全部由父亲负责。亲友或付费人员代劳，均记在父亲责任下，单列工时。','No targets for the mother. Prioritise meals, sleep, health and recovery. Self-care is excluded. The mother may choose limited childcare. All other childcare, household work and errands belong to the father. Helpers cover his duties and their time is separate.')+'</p>');
+root.insertAdjacentHTML('afterbegin','<h3>'+t('父亲负责家务和育儿 · 母亲照顾自己','Father leads care · Mother prioritises recovery')+'</h3><p class="sub">'+t('母亲按需要进食、睡眠、就医和自我照护，不设考核或罚款。母亲自理不计工时，仅自愿承担少量育儿。除此以外，家务、跑腿、安排预约和照顾孩子全部由父亲负责。亲友或付费人员代劳，均记在父亲责任下，单列工时。','No targets for the mother. Prioritise meals, sleep, health and recovery. Self-care is excluded. The mother may choose limited childcare. All other childcare, domestic work and errands belong to the father. Helpers cover his duties and their time is separate.')+'</p>');
 q('workstats').insertAdjacentHTML('beforebegin','<div id="ledger"></div>');
 q('ledger').innerHTML=`<form id="entry"><div class="row"><label>${t('承担者','Worker')}<select id="person"><option value="0">${t('母亲 · 自理或少量育儿','Mother · self-care or optional childcare')}</option><option value="1" selected>${t('父亲 · 配送跑腿','Father · deliveries')}</option></select></label><label>${t('劳动内容','Task')}<select id="kind"></select></label><label>${t('开始时间','Start')}<input id="clocked" style="width:auto" type="time" required></label><label>${t('实际分钟','Minutes')}<input id="duration" type="number" min="1" max="1440" required></label><label id="pricebox"><span id="priceunit"></span><input type="number" min="0" step=".01" id="unitprice" placeholder="—"></label><button class="on">${t('记一次','Log entry')}</button></div><p id="estimate" class="price"></p></form>
 <div id="duosum" aria-live="polite"></div><div id="recent"></div>
@@ -46,7 +46,7 @@ function estimate(){
 }
 function preview(){
  const kind=tag({k:+q('kind').value});
- q('estimate').textContent=(['run','meal'].includes(kind)?t('跑腿15元、配送6元为预算占位，按同路线实际报价改。不含商品价。','Sample ¥15 errand and ¥6 delivery. Replace with a live quote. '):t('替代服务时间参考，非家庭实际开支。','Service proxy, not actual spending. '))+(q('duration').value?fmtPrice(estimate()):'')
+ q('estimate').textContent=(['run','meal'].includes(kind)?t('跑腿15元、配送6元为预算占位，按同路线实际报价改。不含商品价。','Sample ¥15 errand and ¥6 delivery. Replace with a live quote. '):t('替代服务时间参考，非共同实际开支。','Service proxy, not actual spending. '))+(q('duration').value?fmtPrice(estimate()):'')
 }
 q('person').onchange=fillTypes;q('kind').onchange=setRate;q('duration').oninput=preview;q('unitprice').oninput=preview;
 fillTypes();
@@ -55,11 +55,11 @@ holder.innerHTML='<summary>'+t('按需记录 · 母亲自理、少量育儿或�
 q('entry').before(holder);holder.append(q('entry'));
 const defaults={reservePlan:250000,reserveUsed:0,gest:40,recoverDays:42};
 const phys=Object.keys(defaults);
-root.insertAdjacentHTML('afterbegin',`<div id="reservePanel"><h3>${t('母亲身体损伤代偿 · 家庭方案','Maternal compensation · household scenario')}</h3>
+root.insertAdjacentHTML('afterbegin',`<div id="reservePanel"><h3>${t('母亲身体损伤代偿 · 双方约定','Maternal compensation · planning scenario')}</h3>
 <div class="row"><label>${t('应急储备基准 ¥','Reserve ¥')}<input id="reservePlan" type="number" min="0"></label><label>${t('已动用金额 ¥','Drawn down ¥')}<input id="reserveUsed" type="number" min="0"></label><label>${t('妊娠周数示例','Example weeks')}<input id="gest" type="number" min="0" max="45"></label><label>${t('恢复观察天数示例','Review days')}<input id="recoverDays" type="number" min="0"></label></div>
 <div class="row" style="margin:12px 0">${[100000,200000,250000,300000].map(v=>'<button data-reserve="'+v+'">'+money(v)+'</button>').join('')}</div>
 <div class="grid" id="reserveResult" aria-live="polite"></div>
-<p class="price">${t('预留款扣除已用部分，余额最低为零。家庭另加15万元身体损伤代偿。文章给出的10万元为最低储备示例，20万至30万元为较稳妥缓冲，默认取区间中点。未动用资金不等于实际节省的医疗费；并发症不归责于母亲。此处独立试算，不计入门诊、劳动或罚款，不建议在风险期内提前动用。','Unused reserve, floored at zero, plus ¥150,000 set by the household. The source suggests ¥100,000 minimum or ¥200,000–300,000 as a buffer. The midpoint is a scenario, not observed savings. Complications are never the mother’s fault. Keep emergency funds available. This figure is separate from costs and work logs.')} <a target="_blank" rel="noopener" href="https://www.bilibili.com/opus/1278905827597484050">${t('原文《攒多少年薪才敢躺产床》','Original article')}</a></p></div>`);
+<p class="price">${t('预留款扣除已用部分，余额最低为零。另加15万元身体损伤代偿。文章给出的10万元为最低储备示例，20万至30万元为较稳妥缓冲，默认取区间中点。未动用资金不等于实际节省的医疗费；并发症不归责于母亲。此处独立试算，不计入门诊、劳动或罚款，不建议在风险期内提前动用。','Unused reserve, floored at zero, plus ¥150,000 set by the parents. The source suggests ¥100,000 minimum or ¥200,000–300,000 as a buffer. The midpoint is a scenario, not observed savings. Complications are never the mother’s fault. Keep emergency funds available. This figure is separate from costs and work logs.')} <a target="_blank" rel="noopener" href="https://www.bilibili.com/opus/1278905827597484050">${t('原文《攒多少年薪才敢躺产床》','Original article')}</a></p></div>`);
 function calcFund(){
  const available=Math.max(0,val('reservePlan')-val('reserveUsed'));
  q('reserveResult').innerHTML=[[t('风险储备余额','Unused reserve'),available],[t('身体损伤代偿','Physical burden'),150000],[t('母亲代偿合计','Total for mother'),available+150000]].map(([a,v])=>'<div>'+a+'<b class="num">'+money(v)+'</b></div>').join('');
@@ -125,7 +125,7 @@ function ledger(start,end){
  root.onclick=e=>{let a=e.target.dataset;if(a.task!=null){q('taskLog').value=a.task;q('taskLog').onchange();q('actual').focus();q('actual').select()}if(a.undo!=null&&confirm(t('撤销这条记录？','Undo this entry?'))){db.rows.splice(+a.undo,1);save();render()}};
  q('logform').onsubmit=e=>{e.preventDefault();const d=q('logDay').value,j=+q('taskLog').value;
  if(!d||d>today()){q('lognotice').textContent=t('请选择今天或以前的日期','Select today or an earlier day');return}
- db.rows.push({s:db.stage,d,j,w:+q('logWho').value,m:+q('actual').value,n:j===tasks().length-1});save();render();if(ok)q('lognotice').textContent=t('已保存 · ','Saved · ')+d+' · '+q('actual').value+' min'};
+ db.rows.push({s:db.stage,d,j,w:+q('logWho').value,m:+q('actual').value,n:j===stages[db.stage][3].length+2});save();render();if(ok)q('lognotice').textContent=t('已保存 · ','Saved · ')+d+' · '+q('actual').value+' min'};
  q('exportlog').onclick=()=>{const csv=[['Date','Stage','Task','Worker','Minutes','Standby','Time','Reference CNY'],...each().map(r=>[r.d,stages[r.s][0],nameOf(r.k),r.p?'Father':'Mother',r.m,tag(r)==='standby',r.time,r.p||['feed','pump','care'].includes(tag(r))?r.amount??'':'']),...db.rows.map(r=>[r.d,stages[r.s][0],rowTitle(r),choices[r.w],r.m,r.n,'',''])].map(a=>a.map(x=>JSON.stringify(String(x))).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='work-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  render(true);
  return {get:()=>db,restore:x=>{if(x&&x.stamp>=db.stamp){db=x;save()}for(const id of phys)q(id).value=db[id]||defaults[id];calcFund();render(true)}};
