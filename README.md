@@ -1,27 +1,55 @@
-# 生育工作计划 · 北京排班示例
+# 生育工作计划 · Reproductive Work Plan
 
-从备孕至孩子三岁的共同照护、出行、工时与预算演示。所有数据均为示例。直接打开 index.html 即可使用，没有服务器、账号或外部脚本。打卡记录存在浏览器本地，其他输入只在本次页面有效，刷新前可导出个人采购提醒。电商入口会打开第三方网站。
+[打开中文版](https://inneedlovebu.github.io/reproductive-work-plan/) · [Open in English](https://inneedlovebu.github.io/reproductive-work-plan/en.html)
 
-## 修改
+## 从备孕到孩子三岁，父亲每天要做什么？
 
-- index.html 和 styles.css 负责正文和排版。
-- visits.js 管理产检时间、价格假设和共同费用。
-- care.js 管理分工、照护风险及出处。
-- planner.js 管理包装换算、取件、假期、接种日期及日历导出。
+一次糖耐检查，算上公交往返、候诊和抽血，两个人各要留出六个多小时。孩子到了一岁半，体检、接种、备餐和户外活动又要排进同一个月。谁提前预约？谁带孩子出门？当天夜里谁值守？
 
-## 发布
+这份双语工作计划把这些事放在一条时间线上。北京示例设定为住在华严北里的双职工双亲，劳动供养比为 **1：1.1**，每次就诊两人同行，产检以北医三院本部为例。使用计划无需以婚姻关系为前提。
 
-在 GitHub 新建空的公开仓库 reproductive-work-plan，仅推送这个目录。Settings → Pages → Deploy from a branch → main → / (root)。公开前核对示例地点、健康内容与价格。不要提交真实病历、账户、取件码或日历文件。
+- **按时间排班**　从孕前检查、产检和待产包，到产后恢复、返岗和孩子 0–36 月龄的逐月安排。选定月龄，就能一起看当月的体检、疫苗、饮食、补剂、照护和户外活动。
+- **按实际劳动打卡**　母亲优先照顾自己的饮食、睡眠和恢复，自愿承担的喂奶等照护可单独记录。其余工作由父亲安排并完成。父亲亲自做了 45 分钟和 30 分钟，就记 75 分钟。夜间值守、他人替班分开记。
+- **算时间和花费**　比较公交和打车，给步行、候诊、吃饭和休息留时间。采购时扣除库存，再按整盒计算。比如需要 180 片，已有 25 片，每盒 31 片，买 5 盒刚好。取件也算工时。
+- **复盘漏做的工作**　查看未完成事项，安排补做或替班。只有双方自愿同意，才启用父亲迟到、缺席等行为的金额试算，约定可撤回。
 
-## 核对
+**试试看**　先打开[孩子逐月表](https://inneedlovebu.github.io/reproductive-work-plan/#kid)，找到 18 月龄，再到[工作打卡](https://inneedlovebu.github.io/reproductive-work-plan/#work)记录今天实际做了多久。
 
-180天每天1片、每盒31片、库存0应为6盒。库存25片应为5盒。检查同日同点合并、跨月出生日期、日历提醒和手机显示。健康、运输和劳动政策见页面引用，变更后需重新核对。
+## What does a father do from planning a pregnancy to a child’s third birthday?
 
-## 中文与 English
+In the Beijing example, a glucose tolerance test takes over six hours **per parent** once you include the bus ride, waiting and blood draws. At 18 months, check-ups, vaccinations, meal prep and outdoor play all need space in the same month. Who books the appointment, takes the child out and covers the night shift?
 
-中文入口 index.html，英文入口 en.html。编辑中文源文件和 translations.json 后，在项目目录运行 python build.py 重新生成英文版。语言切换时用同一标签页的 sessionStorage 临时传递输入。页面读取后移除，禁用临时存储时切换可能丢失输入。
+This bilingual planner puts those tasks on one timeline. The example follows two working parents living in Huayan Beili, Beijing, with an assumed **1:1.1 labour support ratio**. Both attend every appointment together. Prenatal visits use Peking University Third Hospital’s main campus as the destination. The plan works regardless of marital status.
 
-This static Beijing example covers parental care, appointments, shopping, travel and nursery preparation. Open en.html locally. Edit the Chinese source and translations.json, then run python build.py to regenerate English files. The language switch uses a temporary session handoff. Do not commit personal data or exported calendars.
+- **Plan by stage.** Follow preconception checks, prenatal visits, hospital packing, recovery and the return to work. From birth through 36 months, see check-ups, vaccines, food, supplements, daily care and outdoor play together for each month.
+- **Log time spent.** The mother prioritises meals, sleep and recovery. She can log feeds and other care she chooses to provide. The father is responsible for the remaining work. Two hands-on tasks of 45 and 30 minutes add up to 75 minutes. Track night duty and work covered by others separately.
+- **Budget time and money.** Compare bus and taxi trips, including time to walk, wait, eat and rest. If you need 180 tablets and have 25 left, five packs of 31 cover the difference exactly. Parcel collection counts as work too.
+- **Review missed tasks.** Arrange make-up work or cover. Optional financial penalties for the father’s lateness or absence are estimates only. Both parents must agree and either can withdraw consent.
 
-## Work log / 工作打卡
-work.js 记录实际分钟、分阶段任务和替班。周一开始新的一周。清除浏览器站点数据会删除记录。CSV 仅用于私人备份。
+**Try it** — Find month 18 in the [child’s timeline](https://inneedlovebu.github.io/reproductive-work-plan/en.html#kid), then enter today’s actual minutes in the [work log](https://inneedlovebu.github.io/reproductive-work-plan/en.html#work).
+
+## 数据与隐私 · Data and privacy
+
+时间、价格和分工均为示例。检查、接种和补剂安排请与当地医疗机构确认。无需注册。打卡保存在当前浏览器，清除站点数据会删除记录，可导出 CSV 私下备份。其他输入刷新后可能丢失。购物链接会打开第三方网站。
+
+Times, prices and duties are illustrative. Confirm screening, vaccination and supplement plans with your local care team. No account is required. Logs stay in your browser and are lost if you clear site data. Export a private CSV backup before clearing it. Other inputs may reset on refresh. Shopping links open third-party sites.
+
+## 本地运行与维护 · Run and maintain
+
+直接打开 `index.html` 或 `en.html`。修改中文源文件和 `translations.json` 后运行 `python build.py` 生成英文版。语言切换通过同一标签页的 `sessionStorage` 临时传递输入，读取后移除。
+
+Open `index.html` or `en.html` locally. After editing the Chinese sources and `translations.json`, run `python build.py` to regenerate the English version. Switching languages temporarily transfers inputs via the same tab’s `sessionStorage` and removes them after reading.
+
+| 文件 / Files | 用途 / Purpose |
+| --- | --- |
+| `index.html`, `styles.css` | 正文与排版 / Content and layout |
+| `journey.js`, `childplan.js` | 主时间线与逐月照护 / Timeline and monthly care |
+| `visits.js`, `care.js` | 产检、费用、分工与风险 / Visits, costs, duties and risks |
+| `planner.js` | 采购、取件、休假、接种与提醒 / Shopping, collection, leave, vaccines and reminders |
+| `work.js`, `switch.js` | 周一开始的工时周报与语言切换 / Monday-based work weeks and language switching |
+
+**发布前核对 · Before publishing**
+
+- 180 片、每盒 31 片，零库存买 6 盒，余 25 片买 5 盒。 / For 180 tablets in packs of 31, expect six packs with no stock or five with 25 left.
+- 检查同日同点合并、跨月日期、提醒导出、手机显示和引用时效。 / Check same-day trip grouping, month boundaries, reminder exports, mobile layout and source currency.
+- GitHub Pages 从 `main` 根目录发布。请勿提交真实病历、账号、取件码或导出记录。 / GitHub Pages serves the root of `main`. Keep medical records, account details, pickup codes and private exports out of Git.
