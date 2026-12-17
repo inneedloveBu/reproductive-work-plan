@@ -2,7 +2,7 @@
 const t=(a,b)=>document.documentElement.lang==='en'?b:a,$=id=>document.getElementById(id),main=document.querySelector('main'),desk=$('desk'),cols=desk.querySelector('.columns'),daily=$('daily'),nav=document.querySelector('nav');
 const center=document.createElement('div');center.id='center';daily.before(center);
 const top=document.createElement('div');top.id='tabs';cols.before(top);
-const nodes=[...main.children],pages=[daily,$('bills'),$('exitplan')];center.append(...pages,main);
+const nodes=[...main.children],pages=[daily,$('bills'),$('duty')];center.append(...pages,main);
 mastTitle();function mastTitle(){desk.querySelector('h1').textContent=t('双职工双亲 · 父亲的工作安排、打卡计划与惩罚措施','Two working parents · Father’s work plan, check-ins and penalties')}nodes[0].remove();nodes.at(-1).remove();
 let group;
 for(const node of nodes.slice(1,-1)){
@@ -64,22 +64,59 @@ stats.innerHTML=`<h3>${t('北京 · 工资、消费与女方住房','Beijing · 
 <p><a href="https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202601/t20260121_4452019.html">${t('国家统计局北京调查总队 · 2026','NBS Beijing · 2026')}</a> · ${t('2025 北京居民人均年消费 ¥50,667，折月 ¥4,222.25，已含居住类消费，不重复加房租。','2025 spending ¥50,667 per person/year or ¥4,222.25/month including housing.')}</p>
 <p><a href="https://www.cih-index.com/data/index/city/beijing.html">${t("中指研究院 · 2026 年 11 月北京住宅样本","China Index Academy · Beijing, Nov 2026")}</a> · ${t("全市样本均租 ¥80/㎡·月，中位数 ¥76，行业调查。","Industry sample mean ¥80/m²/month, median ¥76.")}</p>
 <p><a href="https://zjw.beijing.gov.cn/bjjs/zwgk46/ywtz/qt72/743957363/index.shtml">${t('北京住建委转发行业协会 · 2025年12月','Beijing housing authority · Dec 2025')}</a> · ${t('2024 成交年度，华严北里小区二居整租样本年均 ¥111.56/㎡·月，非实时估价。女方个人所有、自住，实际租金 ¥0。','2024 annual sample, Huayan Beili two-bedroom ¥111.56/m²/month. Mother owns and occupies it, rent paid ¥0.')}</p>
-${t(['面积 ㎡','租金参考 ¥/㎡','父亲月总收入示例','母亲月总收入示例','协商抚养费比例 %'],['Area m²','Reference ¥/m²','Father gross example','Mother gross example','Agreed support %']).map((v,i)=>'<label>'+v+'<input id="num'+i+'" type="number" min="0" step="any" value="'+[70,111.56,12000,12000,25][i]+'"></label>').join('')}
-<output id="totals"></output><a href="#exitplan">${t('查看协议示例 →','Agreement examples →')}</a>`;
-let support=3000;
-function calc(){const [a,r,f,m,p]=[0,1,2,3,4].map(i=>Math.max(0,+$('num'+i).value));support=Math.round(f*Math.min(p,100)/100);$('totals').textContent=t('月合计税前 ','Combined gross/month ')+'¥'+(f+m)+t(' · 住房使用参考/月 ',' · Housing/month ')+'¥'+(a*r).toFixed(2)+t(' · 同面积全市均租参考 ',' · City comparison ')+'¥'+(a*80).toFixed(2)+t(' · 父亲抚养费/月 ',' · Father support/month ')+'¥'+support+t(' · 年额 ',' · Annual ')+'¥'+support*12+t('。不自动入账。修改后重新生成草稿。','. No ledger entry. Regenerate drafts after changes.')}
+${t(['面积 ㎡','租金参考 ¥/㎡','父亲月总收入示例','母亲月总收入示例'],['Area m²','Reference ¥/m²','Father gross example','Mother gross example']).map((v,i)=>'<label>'+v+'<input id="num'+i+'" type="number" min="0" step="any" value="'+[70,111.56,12000,12000][i]+'"></label>').join('')}
+<output id="totals"></output><a href="#duty">${t('核算持续照护费用 →','Ongoing care budget →')}</a>`;
+function calc(){const [a,r,f,m]=[0,1,2,3].map(i=>Math.max(0,+$('num'+i).value));$('totals').textContent=t('月合计税前 ','Combined gross/month ')+'¥'+(f+m)+t(' · 住房使用参考/月 ',' · Housing/month ')+'¥'+(a*r).toFixed(2)+t(' · 同面积全市均租参考 ',' · City comparison ')+'¥'+(a*80).toFixed(2)}
 stats.oninput=calc;calc();
-$('exitplan').lastElementChild.replaceChildren();
-$('exitplan').lastElementChild.innerHTML='<a href="https://www.court.gov.cn/zixun/xiangqing/495081.html">'+t('最高法 · 2026 未成年人案件指引','SPC 2026 child guidance')+'</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/452771.html">'+t('最高法 · 2025 解释（二）','SPC 2025 Interpretation II')+'</a> · <a href="https://www.tj.gov.cn/zmhd/WDK/WDZT/BSWDZT/202505/t20250509_6927429.html">'+t('2025 登记问答','2025 Registration FAQ')+'</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/470661.html">'+t('2025 法院文书','2025 court forms')+'</a>';
-const regen=document.createElement('button');regen.textContent=t('用当前预算重填草稿','Refill from budget');$('docType').before(regen);
-regen.insertAdjacentHTML('beforebegin','<p>'+t('默认协商由母亲直接抚养，父亲每月5日前付款。以子女利益为先，房屋所有权不决定抚养安排。金额是协商示例，结合实际需要和双方能力调整，不是北京均价。身份、权属和证据须据实填写。','Proposed maternal care and monthly payment by the 5th. Child interests come first. Ownership does not determine care. Adjust examples to actual needs and means. Verify identity, title and evidence.')+' <a href="#budget">'+t('改收入和比例','Edit inputs')+'</a></p>');
-const original=$('docType').onchange;
-$('docType').onchange=()=>{original();const i=+$('docType').value,amount='¥'+support;
-const home=t('住房按女方个人所有、无共同还贷的情景起草，产权以登记和出资材料核实。男方在分开后30日内取走个人物品并交回钥匙。','Assume sole maternal title and no joint mortgage payments, subject to verification. Father returns keys and removes belongings within 30 days.');
-const care=t('子女由母亲直接抚养。父亲自分开当月起每月5日前转入母亲指定账户，每月'+amount+'，原则上至子女年满18周岁。每年1月复核。日常生活、教育、医疗已包含，另经确认的必要大额自付费用凭票各半。每周六上午10点至12点在孩子居住地附近探望，依年龄、安全和意愿调整，不限制子女依法请求。','Mother provides direct care. Father pays '+amount+' monthly to her designated account by the 5th from separation, normally to age 18. Review in January. Ordinary costs included. Split agreed extraordinary costs equally. Saturday contact 10–12 near the child, subject to safety, age, wishes and child rights.');
-let v=$('paper').value;if(i<2)v=v.split('\n\n').map((x,j)=>j===3?home+'\n'+care:x).join('\n\n');else v=v.replace('每月[日]前支付抚养费[ ]元至[ ]','每月5日前支付抚养费'+amount+'至子女满18周岁').replace('子女[ ]由[ ]直接抚养，另一方每月支付[ ]元至[ ]，探望方式[ ]','子女由母亲直接抚养，父亲每月5日前支付'+amount+'至子女满18周岁，探望暂拟每周六10至12时').replace('[amount, day, start, end]',amount+' by the 5th to age 18 from [date]').replace('direct care [ ], support [amount and term], contact [ ]','maternal care, father pays '+amount+' by the 5th until age 18, Saturday contact 10–12');
-$('paper').value=v};
-regen.onclick=()=>{if(confirm(t('覆盖当前草稿？','Replace draft?')))$('docType').onchange()};$('docType').onchange();
+const duty=$('duty');
+const stages=t(['备孕及孕期','出生首月 · 月嫂','满月到返岗 · 育儿嫂','返岗到入园 · 育儿嫂','入园后 · 接送与假期','入学及以后 · 持续复核'],['Planning & pregnancy','First month · maternity care','Before return · nanny','Return to nursery · nanny','Nursery · pickups & holidays','School and beyond · ongoing review']);
+const input=(id,label,v)=>'<label>'+label+'<input id="'+id+'" type="number" min="0" step="any" value="'+v+'"></label>';
+duty.innerHTML=`<h3>${t('05　持续履责 · 父亲排班与购买照护','05　Ongoing care · father’s rota and paid cover')}</h3>
+<p>${t('父亲从备孕起参与安排，双亲每次就医同行。孩子由母亲直接抚养的安排不减少父亲在本计划中的责任。母亲优先保证休息、上班、通勤、培训、出差、科研和晋升答辩。关系或住址变化不取消任务。','Plan from preconception and attend visits together. Maternal direct care does not reduce the father’s role here. Protect rest, commuting, work, training, travel, research and promotion reviews. Changes of relationship or residence do not cancel tasks.')}</p>
+<p>${t('父亲亲自到岗，或提前出资落实合格人员。未订到、临时取消或付不起的班由父亲补上。无法安全履行时立即落实备用人选。不得默认母亲请假、辞职或放弃晋升。','Father covers personally or funds qualified help in advance. He fills unbooked, cancelled or unaffordable shifts. Arrange safe backup immediately when needed. Never assume the mother takes leave, resigns or misses promotion.')}</p>
+<div class="row"><label>${t('排班月份','Month')}<input type="month" id="dm" value="${todayBJ().slice(0,7)}"></label><label>${t('阶段','Stage')}<select id="ds">${stages.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')}</select></label></div>
+<p id="dnote"></p><div id="drows"></div>
+<details><summary>${t('基础费用、附加支出与单价','Basic costs, extras & rates')}</summary><div class="row" id="dfees"></div></details>
+<output id="dout"></output><p id="dsave"></p>
+<p>${t('每周日确认未来两周的班次、联系人、交通及备用人选。父亲每月5日前落实当月费用，月底凭票核实、补差。孩子日常费用、购买照护和个人工时分开记。补班不能抵扣基本费用。','Confirm the next two weeks of shifts, contacts, transport and backups each Sunday. Father funds by the 5th and reconcile receipts monthly. Track child expenses, paid care and personal hours separately. Time does not offset basic costs.')}</p>
+<p>${t('这里只排班，不自动记支出。已包含在套餐内的夜班填入“已含”，勿重复收费。夜间为在岗覆盖，不等于连续主动劳动。服务按多人轮班估算，须安排休息。','Planning only. Mark bundled nights as included to prevent double charging. Overnight availability is not continuous active work. Allow for multiple carers and rest periods.')}</p>
+<a href="#bills">${t('凭票记账 →','Record expenses →')}</a> · <a href="#daily">${t('实际工作打卡 →','Log actual work →')}</a>
+<p>${t('三岁后延续接送、病假、假期、教育和医疗安排，按月复核。以上为协商计划，备孕和性行为不构成签约，亦不代表同意未来的性行为。预算不等于法院裁判金额。','Continue pickups, illness, holidays, education and health care after age three. Review monthly. This proposed plan is not signed by planning pregnancy or having sex. It implies no future sexual consent. Estimates are not court awards.')}</p>
+<a href="https://www.daojia.com/bj/jiazheng-baike/969/">${t('北京月嫂商业报价参考 · 2026','Beijing commercial reference · 2026')}</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/452771.html">${t('最高法 · 2025 解释（二）','SPC · 2025')}</a> · <a href="https://www.court.gov.cn/zixun/xiangqing/495081.html">${t('最高法 · 2026 未成年人案件指引','SPC · 2026 child guidance')}</a>`;
+const dval=id=>Math.max(0,Number($(id).value)||0),cash=x=>'¥'+x.toFixed(2);
+let dk,blocks;
+function loadDuty(){
+ const s=+$('ds').value,month=$('dm').value;if(!month)return;
+ dk='rwp-duty-v1:'+month+':'+s;
+ const [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate();
+ const title=t(['白天 08–18','白班轮休替补','傍晚 18–22','夜间 22–08','额外家务、采购与送餐','病假、差旅或晋升额外支援'],['Day 08–18','Day relief','Evening 18–22','Night 22–08','Extra chores & errands','Illness, travel or review support']);
+ const bundle=s>0&&s<4;
+ const hrs=s===0?[0,0,0,0,days*2,8]:[bundle?260:s===4?days*10-22*8:days*10-22*7,bundle?(days-26)*10:0,days*4,days*10,days,8];
+ blocks=hrs.map((h,i)=>({h,i})).filter(x=>x.h);
+ $('dnote').textContent=t('金额和排班均为示例。月嫂套餐参考商业报价，其他费率须按合同调整。填小时数。只填已确认的覆盖，父亲亲自排班与已购服务不可重叠。','Illustrative costs. Maternity package based on a commercial quote. Adjust other rates to contract. Only enter confirmed, non-overlapping coverage.')+(bundle?t(' 首26天白班按整包计，部分购买按小时另算。',' First 26 day shifts priced as a package. Partial bookings use hourly rates.'):s>=4?t(' 已扣除22个上学日，放假时补回白班。',' Assumes 22 school days. Restore hours during holidays.'):'');
+ $('drows').innerHTML=blocks.map(({h,i})=>'<div class="shift"><b>'+title[i]+'</b><div class="row">'+input('need'+i,t('需求 h','Need h'),h)+input('buy'+i,t('已购 h','Booked h'),0)+(i===3&&bundle?input('inc3',t('套餐另含 h','Bundled h'),0):'')+input('own'+i,t('父亲已排 h','Father h'),0)+input('rate'+i,t('散班 ¥/h','Rate ¥/h'),[50,55,55,40,45,60][i])+'</div><strong id="gap'+i+'"></strong></div>').join('');
+ const fee=t(['26天白班套餐 ¥','孩子食品与耗材','基础教育与医疗','已购服务食宿交通','中介、保险与节假日附加'],['26-day package ¥','Food & supplies','Education & health','Meals, room & travel','Agency, insurance & holiday extras']);
+ $('dfees').innerHTML=fee.map((v,i)=>!i&&!bundle?'':input('df'+i,v,[s===1?12800:8500,s?1800:0,s?1200:0,0,0][i])).join('');
+ try{const saved=JSON.parse(localStorage.getItem(dk)||'{}');for(const x of duty.querySelectorAll('input[type=number]'))if(saved[x.id]!=null)x.value=saved[x.id]}catch{}
+ computeDuty();
+}
+function computeDuty(){
+ let full=0,paid=0,missing=0,own=0,book=0;
+ const pack=$('df0')?dval('df0'):0;
+ for(const {i} of blocks){
+ const n=dval('need'+i),b=Math.min(n,dval('buy'+i)),inc=i===3&&$('inc3')&&dval('buy0')>=260?Math.min(n-b,dval('inc3')):0,o=Math.min(n-b-inc,dval('own'+i)),g=n-b-inc-o,rate=dval('rate'+i);
+ const price=h=>i===0&&pack&&h>=260?pack+(h-260)*rate:h*rate;
+ full+=price(n-inc);paid+=price(b);book+=b+inc;missing+=g;own+=o;
+ $('gap'+i).textContent=t('全购 ','Full ')+cash(price(n-inc))+t(' · 已购 ',' · Booked ')+cash(price(b))+t(' · 父亲待补 ',' · Father to fill ')+g.toFixed(1)+' h'+(b<dval('buy'+i)||o<dval('own'+i)||(i===3&&$('inc3')&&inc<dval('inc3'))?t('（超额或未落实套餐的时数未计入）',' (excess or unconfirmed bundle excluded)'):'');
+ }
+ const base=dval('df1')+dval('df2'),extras=dval('df3')+dval('df4');
+ $('dout').textContent=t('基本支出 ','Basic costs ')+cash(base)+t(' + 全部外购 ',' + all shifts ')+cash(full)+t(' + 附加 ',' + extras ')+cash(extras)+t(' = 全购月预算 ',' = full monthly budget ')+cash(base+full+extras)+t('。按现有预订需付 ',' · Current commitments ')+cash(base+paid+extras)+t('。已购覆盖 ',' · Paid cover ')+book.toFixed(1)+' h'+t('，父亲已排 ',' · Father scheduled ')+own.toFixed(1)+' h'+t('，尚需父亲补排 ',' · Father still to schedule ')+missing.toFixed(1)+' h'+(missing?t('。尚未落实。待补时数是岗位缺口，不能由一人连续值守。父亲须安排轮换与备用人员。',' · Unfilled coverage, not continuous hours for one person. Arrange shifts and backup.'):t('。时数已排，仍须核对实际到岗。',' · Check actual attendance.'));
+ try{localStorage.setItem(dk,JSON.stringify(Object.fromEntries([...duty.querySelectorAll('input[type=number]')].map(x=>[x.id,x.value]))));$('dsave').textContent=t('仅本浏览器按月份和阶段保存。每月只选一种方案计入预算。阶段切换不会删除原记录。','Saved locally by month and stage. Use one scenario per month.')}catch{$('dsave').textContent=t('无法保存','Not saved')}
+}
+$('ds').value=1;$('ds').onchange=$('dm').onchange=loadDuty;duty.oninput=e=>{if(e.target.type==='number')computeDuty()};loadDuty();
+daily.insertAdjacentHTML('beforeend','<a href="#duty">'+t('持续履责 · 核对班次和费用 →','Review ongoing shifts & costs →')+'</a>');
+
+
 show(location.hash.slice(1),!!location.hash);$('langSwitch').href+=location.hash;window.addEventListener('hashchange',()=>{$('langSwitch').hash=location.hash});
 const box=document.createElement('details');box.id='proof';
 box.innerHTML=`<summary>${t('附打卡凭证 · 照片 / 视频 + 地点','Attach photo or video + place')}</summary>

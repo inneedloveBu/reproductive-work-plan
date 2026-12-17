@@ -2,13 +2,13 @@
 
 [打开中文版](https://inneedlovebu.github.io/reproductive-work-plan/) · [Open in English](https://inneedlovebu.github.io/reproductive-work-plan/en.html)
 
-[时间轴与每日打卡](https://inneedlovebu.github.io/reproductive-work-plan/#desk) · [外卖、快递与月结](https://inneedlovebu.github.io/reproductive-work-plan/#bills) · [退出安排与文书](https://inneedlovebu.github.io/reproductive-work-plan/#exitplan)
+[时间轴与每日打卡](https://inneedlovebu.github.io/reproductive-work-plan/#desk) · [外卖、快递与月结](https://inneedlovebu.github.io/reproductive-work-plan/#bills) · [持续履责与排班](https://inneedlovebu.github.io/reproductive-work-plan/#duty)
 
-[Daily workspace](https://inneedlovebu.github.io/reproductive-work-plan/en.html#desk) · [Monthly accounts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#bills) · [Exit plans & drafts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#exitplan)
+[Daily workspace](https://inneedlovebu.github.io/reproductive-work-plan/en.html#desk) · [Monthly accounts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#bills) · [Ongoing care and cover](https://inneedlovebu.github.io/reproductive-work-plan/en.html#duty)
 
-每天记订单，周日核票，月底对账，次月 5 日前登记转账。未结余额滚入下月。现金分摊逐笔约定。账本仅保存在当前浏览器，文书草稿请自行下载。
+每天记订单，周日核票，月底对账，次月 5 日前登记转账。未结余额滚入下月。现金分摊逐笔约定。账本仅保存在当前浏览器。父亲亲自到岗或承担合格替班费用，未覆盖的时段持续列入排班。
 
-Log orders daily, review receipts on Sundays, reconcile monthly and record transfers by the 5th. Balances carry forward. Agree cash shares per order. Accounts stay in this browser. Download drafts before leaving.
+Log orders daily, review receipts on Sundays, reconcile monthly and record transfers by the 5th. Balances carry forward. Agree cash shares per order. Accounts stay in this browser. The father covers duties personally or funds qualified cover. Unfilled hours remain visible.
 
 [宝宝用品与辅食 / Baby supplies](https://inneedlovebu.github.io/reproductive-work-plan/#kit) · [工资与住房 / Pay and housing](https://inneedlovebu.github.io/reproductive-work-plan/#budget)
 

@@ -48,6 +48,8 @@ nav{max-width:1320px;gap:12px;padding:10px 2%}
 #desk #rail{height:min(65vh,600px)}
 #desk #shelf+ a,#desk #shelf,#desk #proof input{margin-block:8px}
 #desk .columns>div:last-child{align-self:start}
-#desk :is(#budget,#exitplan) label{display:block;margin-block:8px}
+#desk :is(#budget,#duty) label{display:block;margin-block:8px}
 #desk #rail button{margin:0}
 @media(max-width:850px){#desk .columns>div:first-child{position:static}#desk #rail{height:118px}#desk .supply{grid-template-columns:1fr 1fr 1fr}#desk .supply span{grid-column:1/-1}#desk #tabs{flex-wrap:nowrap;overflow:auto;white-space:nowrap}#desk article{padding:8px}}
+
+#duty .shift{border-top:1px solid #c6dcef;padding:12px 0}#duty .row label{flex:1 1 95px}#duty strong{color:#175787;font-size:14px}
