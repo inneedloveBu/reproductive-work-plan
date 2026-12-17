@@ -18,6 +18,12 @@ Log orders daily, review receipts on Sundays, reconcile monthly and record trans
 
 The 1:1.1 ratio is illustrative. The example assumes the mother owns the home and provides direct care by agreement. Daily logs accept an optional photo or video with a place. Evidence stays in this browser, is lost when site data is cleared and is excluded from CSV exports.
 
+[双方携带者筛查 / Carrier screening](https://inneedlovebu.github.io/reproductive-work-plan/#gene) · [生成今日计划 / Today](https://inneedlovebu.github.io/reproductive-work-plan/#daily)
+
+按北京时间，根据孕周或出生日期安排工作。未完成项保留原日期。采购和取件需手动确认，取件码仅在本机登记，收货后清除。费用均为预算。
+
+Enter gestational age or a birth date to plan by Beijing time. Unfinished tasks retain their dates. Confirm orders and receipts manually. Pickup codes stay local until receipt. Costs are estimates.
+
 ## 从备孕到孩子三岁，父亲每天要做什么？
 
 一次糖耐检查，算上公交往返、候诊和抽血，两个人各要留出六个多小时。孩子到了一岁半，体检、接种、备餐和户外活动又要排进同一个月。谁提前预约？谁带孩子出门？当天夜里谁值守？

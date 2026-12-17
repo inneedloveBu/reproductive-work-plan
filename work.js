@@ -128,5 +128,5 @@ function ledger(start,end){
  db.rows.push({proof:window.pendingProof||null,s:db.stage,d,j,w:+q('logWho').value,m:+q('actual').value,n:j===stages[db.stage][3].length+2});save();render();if(ok)q('lognotice').textContent=t('已保存 · ','Saved · ')+d+' · '+q('actual').value+' min'};
  q('exportlog').onclick=()=>{const csv=[['Date','Stage','Task','Worker','Minutes','Standby','Time','Reference CNY'],...each().map(r=>[r.d,stages[r.s][0],nameOf(r.k),r.p?'Father':'Mother',r.m,tag(r)==='standby',r.time,r.p||['feed','pump','care'].includes(tag(r))?r.amount??'':'']),...db.rows.map(r=>[r.d,stages[r.s][0],rowTitle(r),choices[r.w],r.m,r.n,'',''])].map(a=>a.map(x=>JSON.stringify(String(x))).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='work-log.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  render(true);
- return {get:()=>db,restore:x=>{if(x&&x.stamp>=db.stamp){db=x;save()}for(const id of phys)q(id).value=db[id]||defaults[id];calcFund();render(true)}};
+ return {get:()=>db,finishPlan:r=>{db.rows.push(r);save();render();if(!ok)alert(t('打卡未存入浏览器','Entry not saved locally'))},restore:x=>{if(x&&x.stamp>=db.stamp){db=x;save()}for(const id of phys)q(id).value=db[id]||defaults[id];calcFund();render(true)}};
 })();

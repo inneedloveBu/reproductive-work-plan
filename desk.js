@@ -29,8 +29,8 @@ board.innerHTML=`
 <p id="err" role="alert"></p><label>${t('结算月','Statement')} <input type="month" id="bm" value="${today.slice(0,7)}"></label>
 <div id="balance"></div><div id="lines"></div><small>${t('期末 = 上期未结 + 父亲应摊 − 父亲垫付 − 父转母 + 母转父。正数父亲付，负数母亲付。迟到退款请撤销原单后按原日期重录，后续月份同步重算。仅本浏览器保存，无真实扣款。','Closing = opening + father’s share − his advances − transfers to mother + transfers to father. Positive means father owes. For late refunds replace the original entry on its original date. Later balances update. Browser only, no payments sent.')}</small></div>
 <div class="pane" id="duty"></div>`;
-let prev;function sync(){if(prev===$("moment").innerHTML)return;prev=$("moment").innerHTML;
- const i=journey.get(),ph=+$('openWork').dataset.stage;
+let prev;function sync(){const token=$('moment').innerHTML+window.todayStage?.();if(prev===token)return;prev=token;
+ const i=journey.get(),ph=(window.todayStage?.()??+$('openWork').dataset.stage);
  $('rail').innerHTML=Array.from($('chooseLine').options,(o,j)=>'<button data-pos="'+j+'" aria-pressed="'+(i===j)+'">'+o.text+'</button>').join('');
  const active=$('rail').children[i];$('rail').scrollTop=active.offsetTop-120;
  const blocks=$('moment').querySelectorAll('.grid>div');
@@ -41,8 +41,8 @@ let prev;function sync(){if(prev===$("moment").innerHTML)return;prev=$("moment")
 }
 $('rail').onclick=e=>{if(e.target.dataset.pos!=null){$('chooseLine').value=e.target.dataset.pos;$('chooseLine').dispatchEvent(new Event('change'))}};
 new MutationObserver(sync).observe($('moment'),{childList:true});sync();
-$('qt').onchange=()=>{const a=familyCare.stages[+$('openWork').dataset.stage][3],j=+$('qt').value;$('qm').value=a[j]?.[1]??[180,20,60,30][j-a.length]};
-$('quick').onsubmit=e=>{e.preventDefault();$('phaseLog').value=$('openWork').dataset.stage;$('phaseLog').dispatchEvent(new Event("change"));$('logDay').value=$('qd').value;$('logDay').onchange();$('taskLog').value=$('qt').value;$('logWho').value=$('qw').value;$('actual').value=$('qm').value;$('logform').requestSubmit();$('saved').textContent=$('lognotice').textContent};
+$('qt').onchange=()=>{const a=familyCare.stages[(window.todayStage?.()??+$('openWork').dataset.stage)][3],j=+$('qt').value;$('qm').value=a[j]?.[1]??[180,20,60,30][j-a.length]};
+$('quick').onsubmit=e=>{e.preventDefault();$('phaseLog').value=window.todayStage?.()??$('openWork').dataset.stage;$('phaseLog').dispatchEvent(new Event("change"));$('logDay').value=$('qd').value;$('logDay').onchange();$('taskLog').value=$('qt').value;$('logWho').value=$('qw').value;$('actual').value=$('qm').value;$('logform').requestSubmit();$('saved').textContent=$('lognotice').textContent};
 $('shelf').insertAdjacentHTML('beforebegin','<details><summary>'+t('个人医嘱 · 当日核对','Daily prescription checklist')+'</summary><p>'+t('填药名、医嘱时点和用量，每行一次。勾选仅记本次页面，刷新或切换语言前另存。','One dose per line with name, prescribed time and amount. Session only. Save separately before reload or language change.')+'</p><textarea id="rx" rows="3"></textarea><div id="checks"></div></details>');
 $('rx').oninput=()=>{const box=$('checks');const done=new Set([...box.querySelectorAll('input:checked')].map(x=>x.parentNode.textContent));box.replaceChildren();let k=0;for(const v of $('rx').value.split('\n').filter(x=>x.trim())){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.style='display:inline;width:auto';l.append(c,(++k)+'. '+v);c.checked=done.has(l.textContent);l.style.display='block';box.append(l)}};
 

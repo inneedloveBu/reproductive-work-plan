@@ -1,0 +1,23 @@
+#desk{max-width:1600px}
+#desk .columns{grid-template-columns:16% minmax(0,1fr) 35%}
+#desk #todaySetup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#f0f3e6;border-radius:16px;padding:12px 18px}
+#todaySetup strong{margin-right:auto}
+#desk #todaySetup label{display:flex;gap:6px;align-items:center}
+#desk #todaySetup input,#desk #todaySetup select{width:auto}
+#desk #todaySetup #gw,#desk #todaySetup #gd{width:66px}
+#orderBoard,#todayPlan .dayNumbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-block:10px}
+#orderBoard>div,.dayNumbers>div{background:#edf3df;border-radius:12px;min-width:0;padding:10px}
+#orderBoard>div+div,.dayNumbers>div:nth-child(even){background:#faf0dd}
+#orderBoard>div>div>div,#todayPlan .job{border-top:1px solid #96ad894f;padding-block:10px}
+#desk #orderBoard button,#desk #todayPlan button{font-size:13px;padding:6px 9px;margin-right:4px}
+#todayPlan .dayName{font-weight:bold}
+#todayPlan .job{display:flex;gap:10px;justify-content:space-between;align-items:center}
+#todayPlan .job button{flex-shrink:0}
+#desk .columns>div:last-child{padding:13px}
+#desk .columns>div:last-child h3{margin:-13px -13px 10px}
+#desk #orderBoard a{padding:0}
+#desk #todaySetup [hidden]{display:none}
+@media(max-width:1050px){#desk .columns{grid-template-columns:100%}#desk .columns>div:first-child{position:static}#desk #rail{height:125px}}
+@media(max-width:520px){#desk #todaySetup{padding:10px}#todaySetup strong{width:100%}#desk #todaySetup label{font-size:13px}#orderBoard>div{padding:7px}}
+
+#desk #gene{padding:14px;background:#f6f7ec;border-radius:12px}#desk #gene small{display:block;margin-top:9px}

@@ -76,7 +76,7 @@ stock.append($('shoppingPlan'),kit);pages.splice(pages.indexOf(kit),1);
 const side=cols.lastElementChild;side.querySelector('h3').textContent=t('采购与取件','Shopping & pickup');
 const rx=$('rx').closest('details');stock.querySelector('h3').after(rx);
 $('shelf').hidden=true;side.querySelector('p').textContent=t('按医嘱核对用量，按库存安排下一趟。','Confirm doses and plan the next trip.');
-const queue=document.createElement('div');side.querySelector('p').after(queue);
+const queue=document.createElement('div');queue.hidden=true;side.querySelector('p').after(queue);
 const goods=[...$('goods').children];goods.forEach(x=>x.open=false);
 function refresh(){
  queue.replaceChildren();
@@ -90,7 +90,7 @@ const med=goods[12];med.querySelector('p').remove();med.querySelector('summary')
  const fields=[...$('shoppingPlan').querySelectorAll('input,select')].filter(x=>x.id&&!x.id.startsWith('qPack'));
 function persist(){try{localStorage.setItem('restock-v1',JSON.stringify(Object.fromEntries(fields.map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]))))}catch{queue.append(t('未保存','Not saved'))}}
 try{const data=JSON.parse(localStorage.getItem('restock-v1')||'{}');for(const x of fields)if(x.id in data){if(x.type==='checkbox')x.checked=data[x.id];else x.value=data[x.id]}draw();refresh()}catch{}
-$('shoppingPlan').addEventListener('input',()=>queueMicrotask(persist));
+window.saveShopping=persist;$('shoppingPlan').addEventListener('input',()=>queueMicrotask(persist));
 goods.forEach((row,i)=>{const b=document.createElement('button');b.textContent=t('确认取回 · 计入库存','Received · update stock');row.append(b);b.onclick=()=>{
  const start=$('start'+i).value;if($('ordered'+i).value>todayBJ()){alert(t('请先核对实际下单日期','Verify actual order date'));return}if(!start||!$('placed'+i).checked||!$('ordered'+i).value){alert(t('先核对已下单和下单日期','Confirm the order and date first.'));return}
  const units=Math.ceil(Math.max(0,num('use'+i)*Math.floor(num('span'+i))-num('have'+i))/num('size'+i))*num('size'+i);
@@ -107,7 +107,7 @@ function mark(i){
  [...$('rail').children].forEach((x,j)=>x.hidden=i===1?j===0||j>=16:j<16);
  const current=$('rail').querySelector('[aria-pressed=true]');if(current&&!current.hidden)$('rail').scrollTop=current.offsetTop-110;
 }
-new MutationObserver(()=>mark(active)).observe($('rail'),{childList:true});
+window.markCareStage=mark;new MutationObserver(()=>mark(active)).observe($('rail'),{childList:true});
 function navigate(id){
  const pg=pages.find(p=>p.contains($(id)));
  let i=ids.indexOf(id);

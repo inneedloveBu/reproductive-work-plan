@@ -17,6 +17,7 @@ plans=prod.map(x=>[...x]);plans[4][2]=16.8;
 plans.push(['新生儿纸尿裤 NB','示例 52片',65,52],['棉柔巾','示例 100抽',12,100]);
 plans.push(...(document.documentElement.lang==='en'?[['Maternity pads','10 pads',29,10],['Nursing underpads','10 pads',35,10],['Breast pads','30 pads',39,30],['Baby wipes','80 wipes',15,80],['Iron-fortified cereal','200 g',48,200]]:[['产妇卫生巾','10片',29,10],['护理垫','10片',35,10],['防溢乳垫','30片',39,30],['婴儿湿巾','80抽',15,80],['婴儿强化铁米粉','200克',48,200]]));
 plans.push(document.documentElement.lang==='en'?['Prescription','Check pack',0,1]:['处方药','按处方核实',0,1]);
+plans.push(...(document.documentElement.lang==='en'?[['Infant formula (optional)','1 small tin',160,1],['Hospital essentials','1 set',150,1],['Newborn clothes and wrap','1 set',120,1],['Contrast cards','1 set',19,1],['Teether','1',35,1],['Mashing bowl','1',39,1],['Baby bowls and spoons','1 set',74,1]]:[['婴儿配方奶粉（按需）','1小罐',160,1],['待产包 洗漱拖鞋睡衣','1套',150,1],['新生儿衣物包被','1套',120,1],['黑白追视卡','1套',19,1],['婴儿牙胶','1件',35,1],['辅食研磨盆','1件',39,1],['婴儿辅食碗勺','1套',74,1]]));
 $('shoppingPlan').innerHTML='<h3>补货、到货与父亲取件工时</h3><p>示范按180天叶酸计算，其他补剂待医嘱确认。宝宝维D仅在儿保确认后填每天实际粒数，核对配方奶及复合制剂，勿把毫克或国际单位填成粒数。每个商品独立填写计划期和库存。首日默认为今天，可改为预计启用日。</p><div class="row">'+field('buffer','余量预留天数',5)+field('jdtime','京东预计天数',2)+field('tbtime','淘宝预计天数',4)+'</div><div class="grid">'+['楼下柜','小区驿站','街外驿站'].map((a,j)=>'<div><b>北京示例 · '+a+'</b><div class="row">'+field('walk'+j,'单程分钟',[3,7,13][j])+field('line'+j,'排队取件分钟',[2,5,8][j])+'</div></div>').join('')+'</div><p class="sub">点位与运输天数为假设。京东、淘宝搜索按品牌规格打开；样本为第三方历史价，星鲨取京东页面展示价，耗材为预算占位。核对店铺、批准文号、规格、运费和结算价后再填。库存刚好覆盖计划期时不会安排采购。</p><div id="goods"></div><div id="shopping" class="call"></div><button id="exportdates" type="button">导出补货与取件提醒（.ics）</button><p class="sub">导入个人日历后由日历通知，默认北京上午9点检查物流。预计到货并非取件码，收到实际通知再去。日期或库存改变后请替换旧提醒，不会自动同步。导出仅含采购编号，不含姓名地址。</p>';
 $('goods').innerHTML=plans.map(([a,b,c,d,e],i)=>{
 let term=encodeURIComponent(a.replace('（历史报价）','')+' '+b.replace('示例 ',''));
@@ -43,9 +44,9 @@ $('birth').closest('label').insertAdjacentHTML('beforeend','<small>'+(document.d
 plans.forEach((p,i)=>{
  const rate=val('use'+i),days=Math.floor(val('span'+i)),stock=val('have'+i),size=val('size'+i),start=$('start'+i).value;
  $('ordered'+i).disabled=!$('placed'+i).checked;const output=$('eta'+i),badge=$('qty'+i);
- output.textContent='';
+ output.textContent='';if(window.supplyEnabled&&!window.supplyEnabled(i)){badge.textContent='';return}
  if(!size||!start){badge.textContent='请补全包装数量和日期';return}
- const need=Math.ceil(Math.max(0,rate*days-stock)/size),cost=need*val('price'+i);
+ const need=Math.ceil(Math.max(0,rate*days-(window.stockRemaining?.(i)??stock))/size),cost=need*val('price'+i);
  spend+=cost;
  badge.textContent=need?need+'盒/包 · '+money(cost):rate?'库存够用':'待填用量';
  if(!need)return;
