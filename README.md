@@ -10,6 +10,12 @@
 
 Log orders daily, review receipts on Sundays, reconcile monthly and record transfers by the 5th. Balances carry forward. Agree cash shares per order. Accounts stay in this browser. Download drafts before leaving.
 
+[宝宝用品与辅食 / Baby supplies](https://inneedlovebu.github.io/reproductive-work-plan/#kit) · [工资与住房 / Pay and housing](https://inneedlovebu.github.io/reproductive-work-plan/#budget)
+
+1∶1.1 是演示假设。预算按女方自有住房、母亲直接抚养的协商方案试算。每日打卡可自愿附加一张照片或一段视频及地点，附件仅存当前浏览器，清理站点数据会删除凭证，CSV 不含附件。
+
+The 1:1.1 ratio is illustrative. The example assumes the mother owns the home and provides direct care by agreement. Daily logs accept an optional photo or video with a place. Evidence stays in this browser, is lost when site data is cleared and is excluded from CSV exports.
+
 ## 从备孕到孩子三岁，父亲每天要做什么？
 
 一次糖耐检查，算上公交往返、候诊和抽血，两个人各要留出六个多小时。孩子到了一岁半，体检、接种、备餐和户外活动又要排进同一个月。谁提前预约？谁带孩子出门？当天夜里谁值守？
