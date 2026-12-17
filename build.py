@@ -13,6 +13,5 @@ for name,strings in json.loads((root/'translations.json').read_text(encoding='ut
         for source in ('planner','visits','care'):
             content=content.replace('src="'+source+'.js"', 'src="en-'+source+'.js"')
     if name=='planner.js':
-        content=re.sub('let term=encodeURIComponent.*',"""let term=encodeURIComponent(['斯利安 叶酸 31片','迪巧 成人钙 60片','速力菲 20片','纽曼思 成人 DHA 60粒','星鲨 维生素D 400单位 30粒','新生儿纸尿裤 NB','棉柔巾'][i]);""",content)
+        content=re.sub('let term=encodeURIComponent.*',"""let term=encodeURIComponent(['斯利安 叶酸 31片','迪巧 成人钙 60片','速力菲 20片','纽曼思 成人 DHA 60粒','星鲨 维生素D 400单位 30粒','新生儿纸尿裤 NB','棉柔巾','产妇卫生巾','护理垫','防溢乳垫','婴儿湿巾','婴儿强化铁米粉',''][i]);""",content)
     (root/('en.html' if name=='index.html' else 'en-'+name)).write_text(content,encoding='utf8')
-

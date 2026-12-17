@@ -16,18 +16,18 @@ links('daily',t('每日打卡','Daily'));links('journey',t('阶段总览','Overv
 const mast=desk.querySelector('.mast');mast.append($('langSwitch'));nav.remove();
 mast.querySelector('small').textContent=t('北京 · 华严北里　/　劳动供养比假设 1∶1.1　/　双亲每次同行','BEIJING · HUAYAN BEILI / ASSUMED 1:1.1 / BOTH ATTEND');
 function show(id,scroll=true){
- if(id==='desk'||!id)id='daily';
+ if(id==='desk')id='daily';if(!id)id='prepare';
  const el=$(id),page=pages.find(p=>p.contains(el));if(!page)return;
  for(const p of pages)p.hidden=p!==page;
  main.hidden=page.parentNode!==main;
- for(const a of desk.querySelectorAll('#tabs a,.mast a[href^="#"]'))a.classList.toggle('active',page.contains($(a.hash.slice(1))));
- for(let x=el.parentElement;x&&x!==center;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;
+ for(const a of desk.querySelectorAll('.mast a[href^="#"]'))a.classList.toggle('active',page.contains($(a.hash.slice(1))));
+ for(let x=el;x&&x!==center;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;
  if(scroll)el.scrollIntoView({block:'start'});
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(a)show(a.hash.slice(1));
  const b=e.target.closest('button');if(!b)return;
- if(b.closest('#rail')){show('daily',false);history.replaceState(null,'','#daily')}
+
  if(b.id==='openWork')show('work',false);
  if(b.id==='openBuy')show('shoppingPlan',false);
  if(b.id==='openVisit')show($('openWork').dataset.stage<5?'preg':'shots',false);
@@ -117,7 +117,7 @@ $('ds').value=1;$('ds').onchange=$('dm').onchange=loadDuty;duty.oninput=e=>{if(e
 daily.insertAdjacentHTML('beforeend','<a href="#duty">'+t('持续履责 · 核对班次和费用 →','Review ongoing shifts & costs →')+'</a>');
 
 
-show(location.hash.slice(1),!!location.hash);$('langSwitch').href+=location.hash;window.addEventListener('hashchange',()=>{$('langSwitch').hash=location.hash});
+arrangeCare({t,$,top,mast,center,cols,main,pages,daily,kit,show,links});show(location.hash.slice(1),!!location.hash);$('langSwitch').href+=location.hash;window.addEventListener('hashchange',()=>{$('langSwitch').hash=location.hash});
 const box=document.createElement('details');box.id='proof';
 box.innerHTML=`<summary>${t('附打卡凭证 · 照片 / 视频 + 地点','Attach photo or video + place')}</summary>
 <p>${t('自愿，仅保存在本浏览器。原文件可能含定位，请避免拍摄孩子正脸、门牌和病历。设备清理会丢失。地点是自报或当前设备位置，不能验证拍摄现场。','Optional, local browser only. Originals may contain GPS. Avoid faces, addresses and records. Clearing data removes files. Location is self-reported or current, not verified capture location.')}</p>

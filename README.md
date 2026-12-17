@@ -2,7 +2,9 @@
 
 [打开中文版](https://inneedlovebu.github.io/reproductive-work-plan/) · [Open in English](https://inneedlovebu.github.io/reproductive-work-plan/en.html)
 
-[时间轴与每日打卡](https://inneedlovebu.github.io/reproductive-work-plan/#desk) · [外卖、快递与月结](https://inneedlovebu.github.io/reproductive-work-plan/#bills) · [持续履责与排班](https://inneedlovebu.github.io/reproductive-work-plan/#duty)
+[备孕 / Planning](https://inneedlovebu.github.io/reproductive-work-plan/#prepare) · [孕期陪诊 / Pregnancy](https://inneedlovebu.github.io/reproductive-work-plan/#expect) · [入院与分娩 / Birth](https://inneedlovebu.github.io/reproductive-work-plan/#delivery) · [产后与成长 / Recovery and growth](https://inneedlovebu.github.io/reproductive-work-plan/#together)
+
+[采购与取件 / Shopping and pickup](https://inneedlovebu.github.io/reproductive-work-plan/#stock) · [时间轴与每日打卡](https://inneedlovebu.github.io/reproductive-work-plan/#desk) · [外卖、快递与月结](https://inneedlovebu.github.io/reproductive-work-plan/#bills) · [持续履责与排班](https://inneedlovebu.github.io/reproductive-work-plan/#duty)
 
 [Daily workspace](https://inneedlovebu.github.io/reproductive-work-plan/en.html#desk) · [Monthly accounts](https://inneedlovebu.github.io/reproductive-work-plan/en.html#bills) · [Ongoing care and cover](https://inneedlovebu.github.io/reproductive-work-plan/en.html#duty)
 

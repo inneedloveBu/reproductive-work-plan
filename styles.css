@@ -1,6 +1,6 @@
 
 *{box-sizing:border-box}
-body{margin:0;background:#f6f5ef;color:#193f40;font:16px/1.75 'Microsoft YaHei',sans-serif}
+body{margin:0;background:#f6f5ef;color:#345d43;font:16px/1.75 'Microsoft YaHei',sans-serif}
 main,nav{max-width:1160px;margin:auto;padding:0 4%}
 nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:16px;font-size:14px}
 nav b{margin-right:auto}
@@ -100,7 +100,7 @@ section{break-inside:auto}
 html[lang=en] #team .barline{grid-template-columns:95px 1fr 95px}html[lang=en] label{max-width:100%}html[lang=en] td,html[lang=en] th{overflow-wrap:anywhere}#langSwitch{background:#155c54;color:white;padding:6px 14px;border-radius:20px}html[lang=en] h1{max-width:68%;letter-spacing:0}@media(max-width:620px){html[lang=en] h1{max-width:100%}}
 
 #band{display:flex;gap:2px;margin:20px 0 12px}#band i{flex:1;height:12px;background:#dce7df;border-radius:4px}#band .past{background:#398071}#band .here{background:#ca6e21;transform:scaleY(1.6)}#moment h2{margin-top:8px}#moment .grid{grid-template-columns:1fr 1fr}#dateFields,#lineActions{margin:16px 0}#moment b{color:#126354}#moment p{margin:4px 0}#journey select{max-width:100%}@media(max-width:580px){#moment .grid{grid-template-columns:1fr}}
-#work .price,#work small{color:#62676b;font-size:14px}#work #ledger{border-bottom:1px solid #c8d9d5;margin:16px 0;padding-bottom:15px}#entry label{max-width:100%}
+#work .price,#work small{color:#345d43;font-size:14px}#work #ledger{border-bottom:1px solid #c8d9d5;margin:16px 0;padding-bottom:15px}#entry label{max-width:100%}
 
 header h1{max-width:69%;font-size:clamp(26px,3vw,42px)}
 #monthRows table{table-layout:fixed}#monthRows th:first-child{width:116px}#monthRows tr:nth-child(even){background:#f3f7f3}#monthRows thead th{position:sticky;top:0;background:#164c48;color:white;z-index:1}#monthRows td,#monthRows th{font-size:14px;line-height:1.55}#monthRows button{padding:5px 9px;margin:4px 0}#monthRows td b{color:#975123}#kid{scroll-margin-top:12px}
